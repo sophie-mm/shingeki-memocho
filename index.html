@@ -1,0 +1,1109 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#e23b3b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="進撃のメモ帳">
+<title>進撃のメモ帳</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="assets/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff6e3; --card:#fffdf7; --card2:#fff1d6; --ink:#43302a; --sub:#8a6f63;
+  --red:#e23b3b; --red-dark:#c22e2e; --red-soft:#ffe3e0; --green:#3f9e6e; --green-soft:#e2f4e8;
+  --blue:#5b7fa6; --blue-soft:#e6eef7; --line:#f0ddba; --shadow:0 4px 18px rgba(160,90,40,.12);
+  --radius:20px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#241d1a; --card:#322824; --card2:#3d2f28; --ink:#f7ead9; --sub:#c9ab97;
+    --red:#ff6b5e; --red-dark:#ff8a7d; --red-soft:#4a2c28; --green:#6fce9a; --green-soft:#274034;
+    --blue:#9dbfdd; --blue-soft:#2c3a4a; --line:#4d3a30; --shadow:0 4px 18px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif; font-size:17px; line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));}
+.wrap{max-width:480px; margin:0 auto; padding:14px 14px 90px}
+h1,h2,h3,.maru{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif}
+button{font:inherit; cursor:pointer; border:none; background:none; color:inherit}
+button,input,select,textarea{font:inherit}
+input,select,textarea{width:100%; padding:13px 14px; border:2px solid var(--line); border-radius:14px;
+  background:var(--card); color:var(--ink); font-size:17px; min-height:52px}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--red-soft); border-color:var(--red)}
+label{display:block; font-weight:700; font-size:15px; margin:16px 0 6px}
+label .hint{font-weight:400; color:var(--sub); font-size:13px}
+
+/* hero */
+.hero{display:flex; gap:14px; align-items:center; padding:10px 4px 4px}
+.hero img{width:112px; height:112px; border-radius:28px; object-fit:cover; box-shadow:var(--shadow); flex:none}
+.hero h1{font-size:31px; font-weight:900; margin:0; letter-spacing:.02em; line-height:1.2}
+.hero h1 .aka{color:var(--red)}
+.hero .tag{color:var(--sub); font-size:14px; margin-top:4px}
+.hero .today-date{font-weight:700; font-size:15px; margin-top:6px}
+.bubble{position:relative; background:var(--card); border:2px solid var(--line); border-radius:18px;
+  padding:13px 16px; margin:14px 0 4px; font-size:16.5px; box-shadow:var(--shadow)}
+.bubble::before{content:""; position:absolute; top:-11px; left:52px; width:18px; height:18px;
+  background:var(--card); border-left:2px solid var(--line); border-top:2px solid var(--line);
+  transform:rotate(45deg); border-top-left-radius:4px}
+.bubble .who{font-size:12.5px; color:var(--sub); font-weight:700}
+.bubble button{float:right; font-size:13px; color:var(--red); font-weight:700; padding:6px 4px; min-height:36px}
+
+.install{background:var(--blue-soft); border-radius:var(--radius); padding:14px 16px; margin:16px 0 0; font-size:15px}
+.install b{font-family:"Zen Maru Gothic",sans-serif}
+.install .row{display:flex; gap:10px; margin-top:10px}
+.install[hidden]{display:none}
+
+/* nav */
+nav.tabs{position:sticky; top:0; z-index:20; display:flex; gap:6px; padding:10px 0;
+  background:linear-gradient(var(--bg) 82%, transparent)}
+nav.tabs a{flex:1; text-align:center; text-decoration:none; color:var(--ink); font-weight:700;
+  font-family:"Zen Maru Gothic",sans-serif; font-size:15.5px; padding:11px 2px; border-radius:999px;
+  background:var(--card); border:2px solid var(--line); min-height:48px}
+nav.tabs a:active{background:var(--red-soft)}
+
+section{margin-top:26px; scroll-margin-top:76px}
+.sec-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px}
+.sec-head h2{font-size:23px; font-weight:900; margin:0}
+.sec-head h2 .paw{color:var(--red)}
+.card{background:var(--card); border:2px solid var(--line); border-radius:var(--radius);
+  padding:16px; box-shadow:var(--shadow); margin-bottom:14px}
+.card h3{margin:0 0 10px; font-size:17px}
+.empty{color:var(--sub); text-align:center; padding:18px 8px; font-size:15.5px}
+.big-btns{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:16px 0 4px}
+.big-btn{border-radius:20px; padding:18px 8px; font-family:"Zen Maru Gothic",sans-serif;
+  font-weight:900; font-size:19px; color:#fff; box-shadow:var(--shadow); min-height:72px; line-height:1.35}
+.big-btn small{display:block; font-size:12.5px; font-weight:700; opacity:.92}
+.big-btn.red{background:var(--red)} .big-btn.red:active{background:var(--red-dark)}
+.big-btn.green{background:var(--green)}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; border-radius:999px;
+  padding:11px 18px; font-weight:700; font-size:15.5px; min-height:48px;
+  background:var(--card2); color:var(--ink); border:2px solid var(--line)}
+.btn.primary{background:var(--red); border-color:var(--red); color:#fff}
+.btn.ghost{background:transparent}
+.btn.small{padding:8px 14px; min-height:42px; font-size:14.5px}
+.btn.danger{color:var(--red); border-color:var(--red-soft); background:var(--red-soft)}
+.btn:active{transform:scale(.98)}
+
+/* events */
+.ev{display:flex; gap:12px; padding:13px 2px; border-bottom:1.5px dashed var(--line)}
+.ev:last-child{border-bottom:none}
+.ev .when{flex:none; width:74px; text-align:center}
+.ev .rel{display:inline-block; font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:14px;
+  background:var(--red-soft); color:var(--red); border-radius:999px; padding:3px 9px}
+.ev .rel.far{background:var(--card2); color:var(--sub)}
+.ev .date{font-size:13px; color:var(--sub); margin-top:4px; font-weight:700}
+.ev .time{font-size:14px; font-weight:700}
+.ev .body{flex:1; min-width:0}
+.ev .title{font-weight:700; font-size:17.5px; overflow-wrap:anywhere}
+.ev .cat{display:inline-block; font-size:12.5px; font-weight:700; border-radius:999px;
+  padding:2px 9px; background:var(--blue-soft); color:var(--blue); margin-left:6px; vertical-align:2px}
+.ev .meta{font-size:14px; color:var(--sub); overflow-wrap:anywhere}
+.ev .acts{display:flex; gap:6px; margin-top:8px}
+.icon-btn{min-width:44px; min-height:40px; padding:6px 12px; border-radius:999px; font-size:14px;
+  font-weight:700; background:var(--card2); border:1.5px solid var(--line)}
+.icon-btn.del{color:var(--red); background:var(--red-soft); border-color:transparent}
+
+/* calendar */
+.cal-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:8px}
+.cal-head .ym{font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:19px}
+.cal-head button{width:48px; height:48px; border-radius:50%; background:var(--card2);
+  border:2px solid var(--line); font-size:20px; font-weight:900}
+.cal{display:grid; grid-template-columns:repeat(7,1fr); gap:4px}
+.cal .dow{text-align:center; font-size:13px; font-weight:700; color:var(--sub); padding:4px 0}
+.cal .dow.sun{color:var(--red)} .cal .dow.sat{color:var(--blue)}
+.cal .day{position:relative; min-height:52px; border-radius:14px; font-size:16px; font-weight:500;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:4px 0}
+.cal .day.sun{color:var(--red)} .cal .day.sat{color:var(--blue)}
+.cal .day.today{background:var(--red-soft); font-weight:900}
+.cal .day.sel{outline:3px solid var(--red); outline-offset:-3px; font-weight:900}
+.cal .day .dots{display:flex; gap:3px; height:7px}
+.cal .day .dot{width:7px; height:7px; border-radius:50%; background:var(--red)}
+.cal .day .dot:nth-child(2){background:var(--green)} .cal .day .dot:nth-child(3){background:var(--blue)}
+.cal .blank{min-height:52px}
+
+/* shopping */
+.count-line{font-size:16px}
+.count-line b{color:var(--red); font-size:21px; font-family:"Zen Maru Gothic",sans-serif}
+.chips{display:flex; flex-wrap:wrap; gap:8px}
+.chip{border:2px solid var(--line); background:var(--card); border-radius:999px; padding:10px 15px;
+  font-weight:700; font-size:15.5px; min-height:46px}
+.chip:active{background:var(--green-soft); border-color:var(--green)}
+.chip .x{color:var(--red); font-weight:900; margin-left:6px}
+.shop-group{margin-bottom:6px}
+.shop-group>h3{display:flex; align-items:center; gap:8px; font-size:17px; margin:16px 0 4px}
+.shop-group>h3 .n{font-size:13px; background:var(--green-soft); color:var(--green);
+  border-radius:999px; padding:2px 10px; font-family:"Noto Sans JP",sans-serif}
+.item{display:flex; align-items:center; gap:10px; padding:10px 2px; border-bottom:1.5px dashed var(--line)}
+.item:last-child{border-bottom:none}
+.item label.check{margin:0; display:flex; align-items:center; gap:11px; flex:1; min-width:0;
+  font-size:17.5px; font-weight:500; cursor:pointer; padding:6px 0; min-height:48px}
+.item input[type=checkbox]{appearance:none; -webkit-appearance:none; flex:none; width:34px; height:34px;
+  min-height:34px; border:2.5px solid var(--sub); border-radius:11px; background:var(--card);
+  display:grid; place-content:center; cursor:pointer; padding:0}
+.item input[type=checkbox]:checked{background:var(--green); border-color:var(--green)}
+.item input[type=checkbox]:checked::after{content:"✓"; color:#fff; font-weight:900; font-size:21px; line-height:1}
+.item .qty{color:var(--sub); font-size:14.5px; font-weight:700}
+.item.done label.check .name{text-decoration:line-through; color:var(--sub)}
+.item .del{flex:none; width:44px; height:44px; border-radius:50%; color:var(--sub); font-size:18px}
+.item .del:active{background:var(--red-soft); color:var(--red)}
+.store-row{display:flex; align-items:center; gap:8px; padding:9px 0; border-bottom:1.5px dashed var(--line)}
+.store-row:last-child{border-bottom:none}
+.store-row .nm{flex:1; font-weight:700; font-size:16.5px; overflow-wrap:anywhere}
+.store-row button{min-width:44px; min-height:44px; border-radius:12px; background:var(--card2);
+  border:1.5px solid var(--line); font-weight:700; font-size:14.5px; padding:6px 10px}
+.store-row button.del{color:var(--red); background:var(--red-soft); border-color:transparent}
+details.card summary{font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:17px;
+  cursor:pointer; padding:6px 0; min-height:44px; list-style:none}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary::after{content:" ▾"; color:var(--red)}
+details.card[open] summary::after{content:" ▴"}
+.add-row{display:flex; gap:8px; margin-top:12px}
+.add-row input{flex:1; min-width:0}
+.add-row .btn{flex:none}
+.note-card{white-space:pre-wrap; overflow-wrap:anywhere; font-size:16.5px}
+.note-card .when{font-size:12.5px; color:var(--sub); margin-bottom:6px; font-weight:700}
+.warn{font-size:14px; color:var(--sub); background:var(--card2); border-radius:14px; padding:12px 14px}
+.foot{text-align:center; color:var(--sub); font-size:13.5px; margin-top:34px}
+.foot img{width:64px; height:64px; border-radius:18px; object-fit:cover}
+
+/* bottom sheet */
+.overlay{position:fixed; inset:0; background:rgba(50,25,15,.48); z-index:50; display:none;
+  align-items:flex-end; justify-content:center}
+.overlay.open{display:flex}
+.sheet{background:var(--bg); width:100%; max-width:480px; max-height:92dvh; overflow-y:auto;
+  border-radius:26px 26px 0 0; padding:10px 18px calc(20px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px); opacity:.4} to{transform:none; opacity:1}}
+@media (prefers-reduced-motion: reduce){ .sheet{animation:none} html{scroll-behavior:auto} }
+.sheet .grip{width:52px; height:6px; border-radius:99px; background:var(--line); margin:4px auto 10px}
+.sheet h2{font-size:22px; font-weight:900; margin:0 0 4px}
+.sheet .sub{color:var(--sub); font-size:14px}
+.sheet .actions{display:flex; gap:10px; margin-top:22px}
+.sheet .actions .btn{flex:1; min-height:56px; font-size:17px; font-family:"Zen Maru Gothic",sans-serif; font-weight:900}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.seg{display:flex; gap:8px}
+.seg button{flex:1; min-height:52px; border-radius:14px; border:2px solid var(--line);
+  background:var(--card); font-weight:700; font-size:16px}
+.seg button.on{background:var(--red); border-color:var(--red); color:#fff}
+.toast{position:fixed; left:50%; transform:translateX(-50%) translateY(20px); z-index:80;
+  bottom:calc(24px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  background:var(--ink); color:var(--bg); font-weight:700; font-size:15.5px; border-radius:999px;
+  padding:13px 22px; opacity:0; pointer-events:none; transition:.25s; max-width:92vw; text-align:center;
+  box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.toast.show{opacity:1; transform:translateX(-50%)}
+[hidden]{display:none !important}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <img src="assets/mascot.webp" alt="赤いメモ帳と買い物袋を持ったロシアンブルーの猫" id="mascotImg">
+    <div>
+      <h1>進撃の<span class="aka">メモ帳</span></h1>
+      <div class="tag">予定も買い物も、ぜんぶここに。<br>毎日がんばるお母さんの味方です。</div>
+      <div class="today-date" id="todayDate"></div>
+    </div>
+  </header>
+
+  <div class="bubble">
+    <span class="who">メモ帳ねこ</span>
+    <button type="button" id="nextComment">べつのひとこと</button>
+    <div id="catComment"></div>
+  </div>
+
+  <div class="install" id="installBox" hidden>
+    <b>ホーム画面に追加すると、アプリみたいに開けます</b>
+    <div id="installText"></div>
+    <div class="row">
+      <button type="button" class="btn small" id="installClose">あとで</button>
+    </div>
+  </div>
+
+  <nav class="tabs" aria-label="ページ内メニュー">
+    <a href="#today">今日</a><a href="#schedule">予定表</a><a href="#shopping">買い物</a><a href="#memo">メモ</a>
+  </nav>
+
+  <section id="today">
+    <div class="sec-head"><h2><span class="paw">🐾</span> 今日の進撃</h2></div>
+    <div class="card">
+      <h3>今日の予定</h3>
+      <div id="todayEvents"></div>
+    </div>
+    <div class="card">
+      <h3>買い物リスト</h3>
+      <div id="todayShopping"></div>
+    </div>
+    <div class="big-btns">
+      <button type="button" class="big-btn red" id="addEventBtn">＋ 予定を追加<small>学校・ジム・病院など</small></button>
+      <button type="button" class="big-btn green" id="addShopBtn">＋ 買い物を追加<small>お店ごとに分けられます</small></button>
+    </div>
+  </section>
+
+  <section id="schedule">
+    <div class="sec-head">
+      <h2><span class="paw">🐾</span> 予定表</h2>
+      <button type="button" class="btn primary small" id="addEventBtn2">＋ 予定を追加</button>
+    </div>
+    <div class="card">
+      <h3>近い予定</h3>
+      <div id="upcoming"></div>
+    </div>
+    <div class="card">
+      <div class="cal-head">
+        <button type="button" id="calPrev" aria-label="前の月">‹</button>
+        <div class="ym" id="calYm"></div>
+        <button type="button" id="calNext" aria-label="次の月">›</button>
+      </div>
+      <div class="cal" id="calendar"></div>
+      <h3 id="selDayTitle" style="margin-top:16px"></h3>
+      <div id="selDayEvents"></div>
+      <button type="button" class="btn small" id="addEventSelDay" style="margin-top:10px">＋ この日に予定を追加</button>
+    </div>
+  </section>
+
+  <section id="shopping">
+    <div class="sec-head">
+      <h2><span class="paw">🐾</span> 買い物メモ</h2>
+      <button type="button" class="btn primary small" id="addShopBtn2">＋ 品目を追加</button>
+    </div>
+    <div class="card">
+      <h3>よく買うもの <span style="color:var(--sub);font-size:13.5px;font-family:'Noto Sans JP',sans-serif">（タップでリストへ）</span></h3>
+      <div class="chips" id="frequentChips"></div>
+      <div class="add-row">
+        <input id="freqName" type="text" placeholder="自分の「よく買うもの」を登録" maxlength="40">
+        <button type="button" class="btn" id="freqAdd">登録</button>
+      </div>
+      <div style="margin-top:10px">
+        <button type="button" class="btn ghost small" id="freqEditToggle">よく買うものを整理する</button>
+      </div>
+    </div>
+    <div class="card">
+      <div id="shoppingList"></div>
+      <button type="button" class="btn danger" id="clearDone" style="margin-top:14px;width:100%">買ったものをまとめて消す</button>
+      <p class="warn" style="margin:12px 0 0">買い物メモは、次の日になっても消えません。買ってチェックしたものも、消すまでは残ります。</p>
+    </div>
+    <details class="card" id="storeDetails">
+      <summary>お店の登録・並べ替え</summary>
+      <p style="color:var(--sub);font-size:14.5px;margin:6px 0">よく使うお店だけ登録しておくと、選ぶのが楽になります。↑↓でよく使う順に並べ替えできます。</p>
+      <div id="storeList"></div>
+      <div class="add-row">
+        <input id="newStoreName" type="text" placeholder="お店の名前（例：いつものスーパー）" maxlength="30">
+        <button type="button" class="btn" id="addStore">追加</button>
+      </div>
+    </details>
+  </section>
+
+  <section id="memo">
+    <div class="sec-head"><h2><span class="paw">🐾</span> メモ・やること</h2></div>
+    <div class="card">
+      <h3>やること</h3>
+      <div id="todoList"></div>
+      <div class="add-row">
+        <input id="todoInput" type="text" placeholder="やることを書く（例：プリントにサイン）" maxlength="80">
+        <button type="button" class="btn primary" id="todoAdd">追加</button>
+      </div>
+      <button type="button" class="btn danger small" id="clearTodoDone" style="margin-top:12px">終わったものをまとめて消す</button>
+    </div>
+    <div class="card">
+      <h3>自由メモ</h3>
+      <div id="noteList"></div>
+      <button type="button" class="btn" id="addNoteBtn" style="margin-top:8px">＋ メモを書く</button>
+    </div>
+  </section>
+
+  <section id="settings">
+    <div class="sec-head"><h2><span class="paw">🐾</span> 引き継ぎ・設定</h2></div>
+    <div class="card">
+      <h3>記録の書き出し／読み込み</h3>
+      <p style="font-size:15px;margin:0 0 12px">機種変更のときに使えます。書き出したファイルを、新しいスマホで読み込んでください。</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button type="button" class="btn primary" id="exportBtn">書き出す</button>
+        <button type="button" class="btn" id="importBtn">読み込む</button>
+        <input type="file" id="importFile" accept=".json,application/json" hidden>
+      </div>
+      <p class="warn" style="margin:14px 0 0">記録はこの端末の中だけに保存されます。アカウントは不要ですが、ブラウザのデータを消すと記録も消えてしまうので、大事なときは書き出して保存しておいてくださいね。</p>
+    </div>
+    <div class="install" id="installBox2" hidden>
+      <b>ホーム画面への追加のしかた</b>
+      <div id="installText2"></div>
+    </div>
+  </section>
+
+  <div class="foot">
+    <img src="assets/mascot.webp" alt="">
+    <div>進撃のメモ帳<br>今日もおつかれさまです🐾</div>
+  </div>
+</div>
+
+<!-- bottom sheet -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true">
+  <div class="sheet" id="sheet">
+    <div class="grip"></div>
+
+    <form id="eventForm" hidden>
+      <h2 id="eventFormTitle">予定を追加</h2>
+      <div class="sub">種類を選ぶと、あとは日付を入れるだけです。</div>
+      <label for="evCat">種類</label>
+      <select id="evCat">
+        <optgroup label="子ども">
+          <option>学校行事</option><option>懇談・面談</option><option>習い事</option>
+          <option>送迎</option><option>子どもの病院</option><option>友達と遊ぶ</option>
+        </optgroup>
+        <optgroup label="自分">
+          <option>ジム</option><option>美容院</option><option>自分の病院</option>
+          <option>友達と約束</option><option>仕事</option><option>趣味</option>
+        </optgroup>
+        <optgroup label="家">
+          <option>役所</option><option>銀行</option><option>宅配・受け取り</option>
+          <option>修理・点検</option><option>ゴミ出し</option><option>買い出し</option>
+        </optgroup>
+        <optgroup label="その他">
+          <option value="その他">その他（自由に書く）</option>
+        </optgroup>
+      </select>
+      <label for="evTitle">予定の名前 <span class="hint">（空なら種類の名前になります）</span></label>
+      <input id="evTitle" type="text" placeholder="例：ピアノの発表会" maxlength="60">
+      <div class="grid2">
+        <div><label for="evDate">日付</label><input id="evDate" type="date" required></div>
+        <div><label for="evTime">時刻 <span class="hint">（なしでもOK）</span></label><input id="evTime" type="time"></div>
+      </div>
+      <label>繰り返し</label>
+      <div class="seg" id="evRepeatSeg" role="group" aria-label="繰り返し">
+        <button type="button" data-v="none" class="on">なし</button>
+        <button type="button" data-v="weekly">毎週</button>
+        <button type="button" data-v="monthly">毎月</button>
+      </div>
+      <label for="evPlace">場所 <span class="hint">（任意）</span></label>
+      <input id="evPlace" type="text" placeholder="例：小学校 体育館" maxlength="60">
+      <label for="evItems">持ち物 <span class="hint">（任意）</span></label>
+      <input id="evItems" type="text" placeholder="例：上履き、母子手帳" maxlength="80">
+      <label for="evMemo">メモ <span class="hint">（任意）</span></label>
+      <textarea id="evMemo" rows="2" placeholder="忘れたくないことを書いておく" maxlength="300"></textarea>
+      <div class="actions">
+        <button type="button" class="btn" data-close>やめる</button>
+        <button type="submit" class="btn primary">保存する</button>
+      </div>
+    </form>
+
+    <form id="shopForm" hidden>
+      <h2>買い物を追加</h2>
+      <div class="sub">買うまで、ずっとリストに残ります。</div>
+      <label for="shName">品目</label>
+      <input id="shName" type="text" placeholder="例：牛乳" maxlength="50" required>
+      <label for="shShop">買うお店</label>
+      <select id="shShop"></select>
+      <label for="shQty">個数・メモ <span class="hint">（任意）</span></label>
+      <input id="shQty" type="text" placeholder="例：2本、特売なら多めに" maxlength="40">
+      <div class="actions">
+        <button type="button" class="btn" data-close>やめる</button>
+        <button type="submit" class="btn primary">リストに入れる</button>
+      </div>
+    </form>
+
+    <form id="storeForm" hidden>
+      <h2>お店の名前を変更</h2>
+      <label for="storeNameInput">お店の名前</label>
+      <input id="storeNameInput" type="text" maxlength="30" required>
+      <div class="actions">
+        <button type="button" class="btn" data-close>やめる</button>
+        <button type="submit" class="btn primary">変更する</button>
+      </div>
+    </form>
+
+    <form id="noteForm" hidden>
+      <h2 id="noteFormTitle">メモを書く</h2>
+      <label for="noteText">メモ</label>
+      <textarea id="noteText" rows="5" placeholder="なんでも書いておいてください" maxlength="1000"></textarea>
+      <div class="actions">
+        <button type="button" class="btn" data-close>やめる</button>
+        <button type="submit" class="btn primary">保存する</button>
+      </div>
+    </form>
+
+    <div id="confirmBox" hidden>
+      <h2 id="confirmTitle">消しますか？</h2>
+      <p id="confirmText" style="font-size:16px"></p>
+      <div class="actions">
+        <button type="button" class="btn" data-close>やめる</button>
+        <button type="button" class="btn primary" id="confirmYes">消す</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(function(){
+"use strict";
+var KEY = "shingeki-memocho-v1";
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+function defaults(){
+  var shops = ["Amazon","スーパー","ドラッグストア","コンビニ","100均"].map(function(n){ return {id:uid()+n, name:n}; });
+  var byName = {}; shops.forEach(function(s){ byName[s.name]=s.id; });
+  var freq = [["牛乳","スーパー"],["卵","スーパー"],["パン","スーパー"],["米","スーパー"],
+    ["トイレットペーパー","ドラッグストア"],["洗剤","ドラッグストア"],["ティッシュ","ドラッグストア"]]
+    .map(function(p){ return {id:uid()+p[0], name:p[0], shopId:byName[p[1]]}; });
+  return { events:[], shops:shops, shopping:[], frequent:freq, todos:[], notes:[] };
+}
+var state;
+try{
+  var raw = localStorage.getItem(KEY);
+  state = raw ? JSON.parse(raw) : defaults();
+  if(!state || !Array.isArray(state.shops) || !state.shops.length) state = defaults();
+  ["events","shopping","frequent","todos","notes"].forEach(function(k){ if(!Array.isArray(state[k])) state[k]=[]; });
+}catch(e){ state = defaults(); }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+save();
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+var toastTimer = null;
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2400);
+}
+
+/* ---------- dates ---------- */
+function pad(n){ return (n<10?"0":"")+n; }
+function toKey(d){ return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
+function parseKey(k){ var p=k.split("-"); return new Date(+p[0], +p[1]-1, +p[2]); }
+function todayKey(){ return toKey(new Date()); }
+var DOW = ["日","月","火","水","木","金","土"];
+function fmtDate(k){ var d=parseKey(k); return (d.getMonth()+1)+"/"+d.getDate()+"（"+DOW[d.getDay()]+"）"; }
+function daysUntil(k){
+  var a=parseKey(todayKey()), b=parseKey(k);
+  return Math.round((b-a)/86400000);
+}
+function relLabel(k){
+  var n = daysUntil(k);
+  if(n===0) return "今日"; if(n===1) return "明日"; if(n>1) return "あと"+n+"日";
+  if(n===-1) return "昨日"; return Math.abs(n)+"日前";
+}
+/* next occurrence key on/after fromKey, or null */
+function nextOccurrence(ev, fromKey){
+  if(ev.repeat==="weekly"){
+    var d = parseKey(ev.date), from = parseKey(fromKey);
+    if(d < from){ var diff = Math.ceil((from-d)/604800000); d.setDate(d.getDate()+diff*7); }
+    return toKey(d);
+  }
+  if(ev.repeat==="monthly"){
+    var base = parseKey(ev.date), day = base.getDate();
+    var cur = parseKey(fromKey); cur.setDate(1);
+    if(cur < new Date(base.getFullYear(), base.getMonth(), 1)) cur = new Date(base.getFullYear(), base.getMonth(), 1);
+    for(var i=0;i<24;i++){
+      var last = new Date(cur.getFullYear(), cur.getMonth()+1, 0).getDate();
+      var cand = new Date(cur.getFullYear(), cur.getMonth(), Math.min(day,last));
+      if(toKey(cand) >= fromKey && toKey(cand) >= ev.date) return toKey(cand);
+      cur.setMonth(cur.getMonth()+1);
+    }
+    return null;
+  }
+  return ev.date >= fromKey ? ev.date : null;
+}
+function occursOn(ev, key){
+  if(key < ev.date) return false;
+  if(ev.repeat==="weekly"){
+    return Math.round((parseKey(key)-parseKey(ev.date))/86400000) % 7 === 0;
+  }
+  if(ev.repeat==="monthly"){
+    var base = parseKey(ev.date), d = parseKey(key);
+    var last = new Date(d.getFullYear(), d.getMonth()+1, 0).getDate();
+    return d.getDate() === Math.min(base.getDate(), last);
+  }
+  return ev.date === key;
+}
+function repeatLabel(ev){ return ev.repeat==="weekly" ? "毎週" : ev.repeat==="monthly" ? "毎月" : ""; }
+
+/* ---------- cat comments ---------- */
+var COMMENTS = [
+  "今日も進撃おつかれさま。メモしておけば、頭の中は少し休めますよ。",
+  "予定はここに預けてください。覚えておくのは、私の仕事です。",
+  "買い忘れは、あなたのせいじゃありません。リストに任せましょう。",
+  "ひとつ終わったら、ひとつチェック。それで十分すごいです。",
+  "今日できなかったことは、明日のリストが引き受けます。",
+  "お母さんの毎日は大作戦です。作戦会議（メモ）はここでどうぞ。",
+  "深呼吸して、水を一杯。それから進撃を再開しましょう。",
+  "完璧じゃなくて大丈夫。だいたい回っていれば大勝利です。",
+  "冷蔵庫を開けて「あれ？」となったら、ここに書く合図です。",
+  "子どもの予定も、自分の予定も、どっちも大事ですよ。",
+  "ジムの日も、ごろごろの日も、予定表に書いていいんです。",
+  "買い物リストが長くても大丈夫。一つずつ消えていきます。",
+  "今日のあなたは、昨日のあなたが助けてくれています（メモのおかげ）。",
+  "明日の自分への手紙だと思って、気軽に書いてくださいね。",
+  "忘れ物チェックは、出かける前の30秒で大丈夫です。",
+  "家事は終わりがないからこそ、チェックの達成感が大事です。",
+  "雨の日は予定を減らすのも作戦のうちです。",
+  "誰かのために動いた日は、自分にもごほうびを忘れずに。",
+  "メモ帳は怒りません。何回でも書き直せます。",
+  "今日の進撃、無理のないペースでいきましょう。",
+  "「あとで買おう」は、ここに書いた瞬間に安心に変わります。",
+  "予定がぎっしりの日ほど、終わったあとのお茶がおいしいです。",
+  "あなたが回している毎日は、思っているよりずっとすごいです。",
+  "チェックが全部消えた日は、拍手の日です。"
+];
+var commentIdx = (function(){
+  var d = new Date();
+  return (d.getFullYear()*372 + (d.getMonth()+1)*31 + d.getDate()) % COMMENTS.length;
+})();
+function showComment(){
+  var h = new Date().getHours();
+  var greet = h<5 ? "夜ふかしさんですね。" : h<11 ? "おはようございます。" :
+              h<17 ? "こんにちは。" : "今日もおつかれさまです。";
+  $("catComment").textContent = greet + " " + COMMENTS[commentIdx % COMMENTS.length];
+}
+$("nextComment").addEventListener("click", function(){
+  commentIdx = (commentIdx + 1 + Math.floor(Math.random()*5)) % COMMENTS.length;
+  showComment();
+});
+$("mascotImg").addEventListener("click", function(){ $("nextComment").click(); });
+
+/* ---------- sheet ---------- */
+var overlay = $("overlay");
+var sheetForms = ["eventForm","shopForm","storeForm","noteForm","confirmBox"];
+function openSheet(id){
+  sheetForms.forEach(function(f){ $(f).hidden = (f!==id); });
+  overlay.classList.add("open");
+  var first = $(id).querySelector("input,select,textarea,button:not([data-close])");
+  if(first && id!=="confirmBox") setTimeout(function(){ try{ first.focus(); }catch(e){} }, 60);
+}
+function closeSheet(){ overlay.classList.remove("open"); }
+overlay.addEventListener("click", function(e){ if(e.target===overlay) closeSheet(); });
+document.querySelectorAll("[data-close]").forEach(function(b){ b.addEventListener("click", closeSheet); });
+document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeSheet(); });
+
+var confirmCb = null;
+function askConfirm(title, text, yesLabel, cb){
+  $("confirmTitle").textContent = title;
+  $("confirmText").textContent = text;
+  $("confirmYes").textContent = yesLabel || "消す";
+  confirmCb = cb; openSheet("confirmBox");
+}
+$("confirmYes").addEventListener("click", function(){
+  closeSheet(); if(confirmCb) confirmCb(); confirmCb = null;
+});
+
+/* ---------- events ---------- */
+var editingEventId = null;
+var repeatVal = "none";
+$("evRepeatSeg").querySelectorAll("button").forEach(function(b){
+  b.addEventListener("click", function(){
+    repeatVal = b.getAttribute("data-v");
+    $("evRepeatSeg").querySelectorAll("button").forEach(function(x){ x.classList.toggle("on", x===b); });
+  });
+});
+function setRepeat(v){
+  repeatVal = v;
+  $("evRepeatSeg").querySelectorAll("button").forEach(function(x){
+    x.classList.toggle("on", x.getAttribute("data-v")===v); });
+}
+function openEventForm(ev, presetDate){
+  editingEventId = ev ? ev.id : null;
+  $("eventFormTitle").textContent = ev ? "予定を変更" : "予定を追加";
+  $("evCat").value = ev ? ev.cat : "学校行事";
+  if($("evCat").selectedIndex < 0) $("evCat").value = "その他";
+  $("evTitle").value = ev ? ev.title : "";
+  $("evDate").value = ev ? ev.date : (presetDate || todayKey());
+  $("evTime").value = ev ? (ev.time||"") : "";
+  setRepeat(ev ? (ev.repeat||"none") : "none");
+  $("evPlace").value = ev ? (ev.place||"") : "";
+  $("evItems").value = ev ? (ev.items||"") : "";
+  $("evMemo").value = ev ? (ev.memo||"") : "";
+  openSheet("eventForm");
+}
+$("eventForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var cat = $("evCat").value;
+  var title = $("evTitle").value.trim() || cat;
+  var data = { cat:cat, title:title, date:$("evDate").value, time:$("evTime").value,
+    repeat:repeatVal, place:$("evPlace").value.trim(),
+    items:$("evItems").value.trim(), memo:$("evMemo").value.trim() };
+  if(!data.date){ toast("日付を入れてくださいね"); return; }
+  if(editingEventId){
+    state.events = state.events.map(function(ev){ return ev.id===editingEventId ? Object.assign({},ev,data) : ev; });
+    toast("予定を変更しました🐾");
+  }else{
+    data.id = uid(); state.events.push(data);
+    toast("予定を入れました🐾");
+  }
+  save(); closeSheet(); renderAll();
+});
+function eventHTML(ev, occKey){
+  var meta = [];
+  if(ev.place) meta.push("📍 "+esc(ev.place));
+  if(ev.items) meta.push("持ち物："+esc(ev.items));
+  if(ev.memo) meta.push(esc(ev.memo));
+  if(repeatLabel(ev)) meta.push("🔁 "+repeatLabel(ev));
+  var rel = relLabel(occKey);
+  var far = daysUntil(occKey) > 1 || daysUntil(occKey) < 0;
+  return '<div class="ev"><div class="when"><span class="rel'+(far?" far":"")+'">'+rel+'</span>'+
+    '<div class="date">'+fmtDate(occKey)+'</div>'+
+    (ev.time ? '<div class="time">'+esc(ev.time)+'</div>' : '')+
+    '</div><div class="body"><span class="title">'+esc(ev.title)+'</span>'+
+    '<span class="cat">'+esc(ev.cat)+'</span>'+
+    (meta.length ? '<div class="meta">'+meta.join("<br>")+'</div>' : '')+
+    '<div class="acts"><button type="button" class="icon-btn" data-ev-edit="'+ev.id+'">変更</button>'+
+    '<button type="button" class="icon-btn del" data-ev-del="'+ev.id+'">消す</button></div>'+
+    '</div></div>';
+}
+function bindEventButtons(root){
+  root.querySelectorAll("[data-ev-edit]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var ev = state.events.find(function(x){ return x.id===b.getAttribute("data-ev-edit"); });
+      if(ev) openEventForm(ev);
+    });
+  });
+  root.querySelectorAll("[data-ev-del]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var ev = state.events.find(function(x){ return x.id===b.getAttribute("data-ev-del"); });
+      if(!ev) return;
+      askConfirm("この予定を消しますか？",
+        "「"+ev.title+"」"+(repeatLabel(ev) ? "（"+repeatLabel(ev)+"の繰り返しも全部）" : "")+"を消します。",
+        "消す", function(){
+          state.events = state.events.filter(function(x){ return x.id!==ev.id; });
+          save(); renderAll(); toast("予定を消しました");
+        });
+    });
+  });
+}
+function sortedUpcoming(){
+  var tk = todayKey();
+  return state.events.map(function(ev){ return {ev:ev, occ:nextOccurrence(ev, tk)}; })
+    .filter(function(x){ return x.occ; })
+    .sort(function(a,b){
+      if(a.occ!==b.occ) return a.occ<b.occ?-1:1;
+      var ta=a.ev.time||"99:99", tb=b.ev.time||"99:99";
+      return ta<tb?-1:ta>tb?1:0;
+    });
+}
+function renderToday(){
+  var d = new Date();
+  $("todayDate").textContent = d.getFullYear()+"年"+(d.getMonth()+1)+"月"+d.getDate()+"日（"+DOW[d.getDay()]+"）";
+  var tk = todayKey();
+  var todays = state.events.filter(function(ev){ return occursOn(ev, tk); })
+    .sort(function(a,b){ var ta=a.time||"99:99",tb=b.time||"99:99"; return ta<tb?-1:1; });
+  $("todayEvents").innerHTML = todays.length
+    ? todays.map(function(ev){ return eventHTML(ev, tk); }).join("")
+    : '<div class="empty">今日の予定は入っていません。<br>ゆっくり進撃できる日ですね🐾</div>';
+  bindEventButtons($("todayEvents"));
+
+  var rest = state.shopping.filter(function(i){ return !i.done; });
+  if(!state.shopping.length){
+    $("todayShopping").innerHTML = '<div class="empty">買い物メモは空っぽです。<br>思いついたら、すぐ書いておきましょう。</div>';
+  }else if(!rest.length){
+    $("todayShopping").innerHTML = '<div class="count-line">全部買えました！ <b>残り0</b> です🎉</div>';
+  }else{
+    var names = rest.slice(0,6).map(function(i){ return esc(i.name); }).join("、");
+    $("todayShopping").innerHTML = '<div class="count-line">まだ買っていないものが <b>'+rest.length+'</b> 個あります</div>'+
+      '<div style="color:var(--sub);font-size:15px;margin-top:4px">'+names+(rest.length>6?" …ほか":"")+'</div>'+
+      '<a href="#shopping" class="btn small" style="margin-top:10px;text-decoration:none">リストを見る</a>';
+  }
+}
+function renderUpcoming(){
+  var list = sortedUpcoming().slice(0,12);
+  $("upcoming").innerHTML = list.length
+    ? list.map(function(x){ return eventHTML(x.ev, x.occ); }).join("")
+    : '<div class="empty">予定はまだありません。<br>「予定を追加」から入れてみてください。</div>';
+  bindEventButtons($("upcoming"));
+}
+
+/* calendar */
+var calCursor = (function(){ var d=new Date(); return {y:d.getFullYear(), m:d.getMonth()}; })();
+var selDay = todayKey();
+function renderCalendar(){
+  var y=calCursor.y, m=calCursor.m;
+  $("calYm").textContent = y+"年"+(m+1)+"月";
+  var first = new Date(y,m,1), lastDay = new Date(y,m+1,0).getDate();
+  var html = DOW.map(function(w,i){
+    return '<div class="dow'+(i===0?" sun":i===6?" sat":"")+'">'+w+'</div>'; }).join("");
+  for(var i=0;i<first.getDay();i++) html += '<div class="blank"></div>';
+  for(var day=1; day<=lastDay; day++){
+    var key = y+"-"+pad(m+1)+"-"+pad(day);
+    var dow = new Date(y,m,day).getDay();
+    var n = state.events.filter(function(ev){ return occursOn(ev,key); }).length;
+    var dots = "";
+    for(var j=0;j<Math.min(n,3);j++) dots += '<span class="dot"></span>';
+    html += '<button type="button" class="day'+(dow===0?" sun":dow===6?" sat":"")+
+      (key===todayKey()?" today":"")+(key===selDay?" sel":"")+'" data-day="'+key+'" '+
+      'aria-label="'+fmtDate(key)+(n?" 予定"+n+"件":"")+'">'+day+
+      '<span class="dots">'+dots+'</span></button>';
+  }
+  $("calendar").innerHTML = html;
+  $("calendar").querySelectorAll("[data-day]").forEach(function(b){
+    b.addEventListener("click", function(){ selDay = b.getAttribute("data-day"); renderCalendar(); });
+  });
+  $("selDayTitle").textContent = fmtDate(selDay)+" の予定";
+  var evs = state.events.filter(function(ev){ return occursOn(ev, selDay); })
+    .sort(function(a,b){ var ta=a.time||"99:99",tb=b.time||"99:99"; return ta<tb?-1:1; });
+  $("selDayEvents").innerHTML = evs.length
+    ? evs.map(function(ev){ return eventHTML(ev, selDay); }).join("")
+    : '<div class="empty">この日の予定はありません。</div>';
+  bindEventButtons($("selDayEvents"));
+}
+$("calPrev").addEventListener("click", function(){
+  calCursor.m--; if(calCursor.m<0){ calCursor.m=11; calCursor.y--; } renderCalendar();
+});
+$("calNext").addEventListener("click", function(){
+  calCursor.m++; if(calCursor.m>11){ calCursor.m=0; calCursor.y++; } renderCalendar();
+});
+$("addEventSelDay").addEventListener("click", function(){ openEventForm(null, selDay); });
+$("addEventBtn").addEventListener("click", function(){ openEventForm(null); });
+$("addEventBtn2").addEventListener("click", function(){ openEventForm(null); });
+
+/* ---------- shopping ---------- */
+function shopName(id){
+  var s = state.shops.find(function(x){ return x.id===id; });
+  return s ? s.name : "その他";
+}
+function fillShopSelect(sel, selectedId){
+  sel.innerHTML = state.shops.map(function(s){
+    return '<option value="'+s.id+'"'+(s.id===selectedId?" selected":"")+'>'+esc(s.name)+'</option>';
+  }).join("");
+}
+function openShopForm(){
+  $("shName").value = ""; $("shQty").value = "";
+  fillShopSelect($("shShop"), state.shops[0] && state.shops[0].id);
+  openSheet("shopForm");
+}
+$("addShopBtn").addEventListener("click", openShopForm);
+$("addShopBtn2").addEventListener("click", openShopForm);
+$("shopForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var name = $("shName").value.trim(); if(!name) return;
+  state.shopping.push({ id:uid(), name:name, qty:$("shQty").value.trim(),
+    shopId:$("shShop").value, done:false, created:Date.now() });
+  save(); closeSheet(); renderAll();
+  toast("「"+name+"」をリストに入れました🐾");
+});
+function renderShopping(){
+  var box = $("shoppingList");
+  if(!state.shopping.length){
+    box.innerHTML = '<div class="empty">買い物メモは空っぽです。<br>上の「よく買うもの」をタップするか、<br>「品目を追加」から入れてください。</div>';
+    return;
+  }
+  var groups = state.shops.map(function(s){ return {shop:s, items:[]}; });
+  var other = {shop:{id:"",name:"その他"}, items:[]};
+  state.shopping.forEach(function(item){
+    var g = groups.find(function(x){ return x.shop.id===item.shopId; }) || other;
+    g.items.push(item);
+  });
+  if(other.items.length) groups.push(other);
+  box.innerHTML = groups.filter(function(g){ return g.items.length; }).map(function(g){
+    var items = g.items.slice().sort(function(a,b){
+      if(a.done!==b.done) return a.done?1:-1; return a.created-b.created; });
+    var rest = items.filter(function(i){ return !i.done; }).length;
+    return '<div class="shop-group"><h3>'+esc(g.shop.name)+
+      '<span class="n">'+(rest? "残り "+rest : "全部買えた🎉")+'</span></h3>'+
+      items.map(function(item){
+        return '<div class="item'+(item.done?" done":"")+'">'+
+          '<label class="check"><input type="checkbox" data-item="'+item.id+'"'+(item.done?" checked":"")+
+          ' aria-label="'+esc(item.name)+'を買った">'+
+          '<span class="name">'+esc(item.name)+'</span>'+
+          (item.qty ? '<span class="qty">'+esc(item.qty)+'</span>' : '')+
+          '</label><button type="button" class="del" data-item-del="'+item.id+'" aria-label="'+esc(item.name)+'を消す">✕</button></div>';
+      }).join("")+'</div>';
+  }).join("");
+  box.querySelectorAll("[data-item]").forEach(function(cb){
+    cb.addEventListener("change", function(){
+      var item = state.shopping.find(function(x){ return x.id===cb.getAttribute("data-item"); });
+      if(!item) return;
+      item.done = cb.checked; save(); renderAll();
+      if(item.done) toast("買えた！おつかれさまです🐾");
+    });
+  });
+  box.querySelectorAll("[data-item-del]").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.shopping = state.shopping.filter(function(x){ return x.id!==b.getAttribute("data-item-del"); });
+      save(); renderAll(); toast("消しました");
+    });
+  });
+}
+$("clearDone").addEventListener("click", function(){
+  var n = state.shopping.filter(function(i){ return i.done; }).length;
+  if(!n){ toast("買ったものはまだありません"); return; }
+  askConfirm("買ったものを消しますか？",
+    "チェック済みの "+n+" 個をまとめて消します。まだ買っていないものは残ります。",
+    "まとめて消す", function(){
+      state.shopping = state.shopping.filter(function(i){ return !i.done; });
+      save(); renderAll(); toast("すっきりしました🐾");
+    });
+});
+
+/* frequent */
+var freqEditing = false;
+function renderFrequent(){
+  var box = $("frequentChips");
+  box.innerHTML = state.frequent.length ? state.frequent.map(function(f){
+    return '<button type="button" class="chip" data-freq="'+f.id+'">'+esc(f.name)+
+      (freqEditing ? '<span class="x">✕ 消す</span>' : '')+'</button>';
+  }).join("") : '<span style="color:var(--sub)">まだありません。下から登録できます。</span>';
+  box.querySelectorAll("[data-freq]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var f = state.frequent.find(function(x){ return x.id===b.getAttribute("data-freq"); });
+      if(!f) return;
+      if(freqEditing){
+        state.frequent = state.frequent.filter(function(x){ return x.id!==f.id; });
+        save(); renderFrequent(); toast("「"+f.name+"」を整理しました");
+        return;
+      }
+      var exists = state.shopping.some(function(i){
+        return !i.done && i.name===f.name && i.shopId===f.shopId; });
+      if(exists){ toast("「"+f.name+"」はもうリストに入ってます🐾"); return; }
+      state.shopping.push({ id:uid(), name:f.name, qty:"", shopId:f.shopId, done:false, created:Date.now() });
+      save(); renderAll();
+      toast("「"+f.name+"」を "+shopName(f.shopId)+" のリストへ🐾");
+    });
+  });
+  $("freqEditToggle").textContent = freqEditing ? "整理を終わる" : "よく買うものを整理する";
+}
+$("freqEditToggle").addEventListener("click", function(){ freqEditing = !freqEditing; renderFrequent(); });
+$("freqAdd").addEventListener("click", function(){
+  var name = $("freqName").value.trim(); if(!name){ toast("名前を書いてくださいね"); return; }
+  if(state.frequent.some(function(f){ return f.name===name; })){ toast("もう登録されています🐾"); return; }
+  var shopId = state.shops[0] ? state.shops[0].id : "";
+  var superShop = state.shops.find(function(s){ return s.name.indexOf("スーパー")>=0; });
+  if(superShop) shopId = superShop.id;
+  state.frequent.push({ id:uid(), name:name, shopId:shopId });
+  $("freqName").value = ""; save(); renderFrequent();
+  toast("「"+name+"」を登録しました🐾");
+});
+$("freqName").addEventListener("keydown", function(e){ if(e.key==="Enter"){ e.preventDefault(); $("freqAdd").click(); } });
+
+/* stores */
+var editingStoreId = null;
+function renderStores(){
+  $("storeList").innerHTML = state.shops.map(function(s,i){
+    return '<div class="store-row"><span class="nm">'+esc(s.name)+'</span>'+
+      '<button type="button" data-store-up="'+s.id+'" aria-label="'+esc(s.name)+'を上へ"'+(i===0?" disabled style='opacity:.35'":"")+'>↑</button>'+
+      '<button type="button" data-store-down="'+s.id+'" aria-label="'+esc(s.name)+'を下へ"'+(i===state.shops.length-1?" disabled style='opacity:.35'":"")+'>↓</button>'+
+      '<button type="button" data-store-edit="'+s.id+'">名前</button>'+
+      '<button type="button" class="del" data-store-del="'+s.id+'">消す</button></div>';
+  }).join("");
+  function move(id, dir){
+    var i = state.shops.findIndex(function(s){ return s.id===id; });
+    var j = i+dir; if(i<0 || j<0 || j>=state.shops.length) return;
+    var t = state.shops[i]; state.shops[i]=state.shops[j]; state.shops[j]=t;
+    save(); renderAll();
+  }
+  $("storeList").querySelectorAll("[data-store-up]").forEach(function(b){
+    b.addEventListener("click", function(){ move(b.getAttribute("data-store-up"), -1); }); });
+  $("storeList").querySelectorAll("[data-store-down]").forEach(function(b){
+    b.addEventListener("click", function(){ move(b.getAttribute("data-store-down"), 1); }); });
+  $("storeList").querySelectorAll("[data-store-edit]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var s = state.shops.find(function(x){ return x.id===b.getAttribute("data-store-edit"); });
+      if(!s) return;
+      editingStoreId = s.id; $("storeNameInput").value = s.name; openSheet("storeForm");
+    }); });
+  $("storeList").querySelectorAll("[data-store-del]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var s = state.shops.find(function(x){ return x.id===b.getAttribute("data-store-del"); });
+      if(!s) return;
+      if(state.shops.length<=1){ toast("お店は1つは残してくださいね"); return; }
+      askConfirm("お店を消しますか？",
+        "「"+s.name+"」を消します。このお店の買い物メモは「その他」に移ります。",
+        "消す", function(){
+          state.shops = state.shops.filter(function(x){ return x.id!==s.id; });
+          state.shopping.forEach(function(i){ if(i.shopId===s.id) i.shopId=""; });
+          state.frequent.forEach(function(f){ if(f.shopId===s.id) f.shopId=state.shops[0].id; });
+          save(); renderAll(); toast("お店を消しました");
+        });
+    }); });
+}
+$("storeForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var name = $("storeNameInput").value.trim(); if(!name) return;
+  state.shops.forEach(function(s){ if(s.id===editingStoreId) s.name=name; });
+  save(); closeSheet(); renderAll(); toast("お店の名前を変更しました🐾");
+});
+$("addStore").addEventListener("click", function(){
+  var name = $("newStoreName").value.trim(); if(!name){ toast("お店の名前を書いてくださいね"); return; }
+  if(state.shops.some(function(s){ return s.name===name; })){ toast("そのお店はもうあります🐾"); return; }
+  state.shops.push({ id:uid(), name:name });
+  $("newStoreName").value = ""; save(); renderAll();
+  toast("「"+name+"」を追加しました🐾");
+});
+$("newStoreName").addEventListener("keydown", function(e){ if(e.key==="Enter"){ e.preventDefault(); $("addStore").click(); } });
+
+/* ---------- todos & notes ---------- */
+function renderTodos(){
+  var box = $("todoList");
+  if(!state.todos.length){
+    box.innerHTML = '<div class="empty">やることは空っぽです。<br>思いついたら書いて、頭を空っぽにしましょう。</div>';
+    return;
+  }
+  var items = state.todos.slice().sort(function(a,b){
+    if(a.done!==b.done) return a.done?1:-1; return a.created-b.created; });
+  box.innerHTML = items.map(function(t){
+    return '<div class="item'+(t.done?" done":"")+'">'+
+      '<label class="check"><input type="checkbox" data-todo="'+t.id+'"'+(t.done?" checked":"")+
+      ' aria-label="'+esc(t.text)+'が終わった"><span class="name">'+esc(t.text)+'</span></label>'+
+      '<button type="button" class="del" data-todo-del="'+t.id+'" aria-label="消す">✕</button></div>';
+  }).join("");
+  box.querySelectorAll("[data-todo]").forEach(function(cb){
+    cb.addEventListener("change", function(){
+      var t = state.todos.find(function(x){ return x.id===cb.getAttribute("data-todo"); });
+      if(!t) return; t.done = cb.checked; save(); renderTodos();
+      if(t.done) toast("ひとつ終わった！すごいです🐾");
+    });
+  });
+  box.querySelectorAll("[data-todo-del]").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.todos = state.todos.filter(function(x){ return x.id!==b.getAttribute("data-todo-del"); });
+      save(); renderTodos(); toast("消しました");
+    });
+  });
+}
+$("todoAdd").addEventListener("click", function(){
+  var text = $("todoInput").value.trim(); if(!text){ toast("やることを書いてくださいね"); return; }
+  state.todos.push({ id:uid(), text:text, done:false, created:Date.now() });
+  $("todoInput").value = ""; save(); renderTodos(); toast("追加しました🐾");
+});
+$("todoInput").addEventListener("keydown", function(e){ if(e.key==="Enter"){ e.preventDefault(); $("todoAdd").click(); } });
+$("clearTodoDone").addEventListener("click", function(){
+  var n = state.todos.filter(function(t){ return t.done; }).length;
+  if(!n){ toast("終わったものはまだありません"); return; }
+  askConfirm("終わったものを消しますか？", "チェック済みの "+n+" 件をまとめて消します。",
+    "まとめて消す", function(){
+      state.todos = state.todos.filter(function(t){ return !t.done; });
+      save(); renderTodos(); toast("すっきりしました🐾");
+    });
+});
+
+var editingNoteId = null;
+function renderNotes(){
+  var box = $("noteList");
+  if(!state.notes.length){
+    box.innerHTML = '<div class="empty">メモはまだありません。<br>献立、プレゼント候補、なんでもどうぞ。</div>';
+    return;
+  }
+  box.innerHTML = state.notes.slice().sort(function(a,b){ return b.updated-a.updated; }).map(function(n){
+    var d = new Date(n.updated);
+    return '<div class="card note-card" style="margin-bottom:10px;box-shadow:none">'+
+      '<div class="when">'+d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate()+'</div>'+
+      esc(n.text)+
+      '<div class="acts" style="display:flex;gap:6px;margin-top:10px">'+
+      '<button type="button" class="icon-btn" data-note-edit="'+n.id+'">書き直す</button>'+
+      '<button type="button" class="icon-btn del" data-note-del="'+n.id+'">消す</button></div></div>';
+  }).join("");
+  box.querySelectorAll("[data-note-edit]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var n = state.notes.find(function(x){ return x.id===b.getAttribute("data-note-edit"); });
+      if(!n) return;
+      editingNoteId = n.id; $("noteFormTitle").textContent = "メモを書き直す";
+      $("noteText").value = n.text; openSheet("noteForm");
+    });
+  });
+  box.querySelectorAll("[data-note-del]").forEach(function(b){
+    b.addEventListener("click", function(){
+      askConfirm("このメモを消しますか？", "消したメモは戻せません。", "消す", function(){
+        state.notes = state.notes.filter(function(x){ return x.id!==b.getAttribute("data-note-del"); });
+        save(); renderNotes(); toast("メモを消しました");
+      });
+    });
+  });
+}
+$("addNoteBtn").addEventListener("click", function(){
+  editingNoteId = null; $("noteFormTitle").textContent = "メモを書く";
+  $("noteText").value = ""; openSheet("noteForm");
+});
+$("noteForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var text = $("noteText").value.trim(); if(!text){ toast("メモを書いてくださいね"); return; }
+  if(editingNoteId){
+    state.notes.forEach(function(n){ if(n.id===editingNoteId){ n.text=text; n.updated=Date.now(); } });
+  }else{
+    state.notes.push({ id:uid(), text:text, updated:Date.now() });
+  }
+  save(); closeSheet(); renderNotes(); toast("メモを保存しました🐾");
+});
+
+/* ---------- export / import ---------- */
+$("exportBtn").addEventListener("click", function(){
+  var blob = new Blob([JSON.stringify(state, null, 2)], {type:"application/json"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "shingeki-memocho-backup.json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  toast("書き出しました。大事に保存してくださいね🐾");
+});
+$("importBtn").addEventListener("click", function(){ $("importFile").click(); });
+$("importFile").addEventListener("change", function(){
+  var file = $("importFile").files[0]; if(!file) return;
+  var reader = new FileReader();
+  reader.onload = function(){
+    try{
+      var data = JSON.parse(String(reader.result));
+      if(!data || !Array.isArray(data.shops) || !Array.isArray(data.events)) throw new Error("bad");
+      askConfirm("記録を読み込みますか？",
+        "今の記録は、読み込んだ内容に置き換わります。よければ「読み込む」を押してください。",
+        "読み込む", function(){
+          state = data;
+          ["shopping","frequent","todos","notes"].forEach(function(k){ if(!Array.isArray(state[k])) state[k]=[]; });
+          if(!state.shops.length) state.shops = defaults().shops;
+          save(); renderAll(); toast("読み込みました🐾");
+        });
+    }catch(e){ toast("このファイルは読み込めませんでした"); }
+    $("importFile").value = "";
+  };
+  reader.readAsText(file);
+});
+
+/* ---------- install guide ---------- */
+(function setupInstall(){
+  var standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  if(standalone) return;
+  var ua = navigator.userAgent || "";
+  var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var isChrome = /Chrome|CriOS/.test(ua) && !/Edg|OPR/.test(ua);
+  var text;
+  if(isIOS){
+    text = "Safariの共有ボタン（□に↑のマーク）を押して、「ホーム画面に追加」を選んでください。猫のアイコンで開けるようになります。";
+  }else if(isChrome){
+    text = "Chromeのメニュー（右上の ⋮）を押して、「インストール」（または「ホーム画面に追加」）を選んでください。猫のアイコンで開けるようになります。";
+  }else{
+    text = "Safariなら共有ボタン→「ホーム画面に追加」、Chromeならメニュー（⋮）→「インストール」で、猫のアイコンで開けるようになります。";
+  }
+  $("installText").textContent = text;
+  $("installText2").textContent = text;
+  var dismissed = false;
+  try{ dismissed = sessionStorage.getItem("memocho-install-dismissed")==="1"; }catch(e){}
+  $("installBox").hidden = dismissed;
+  $("installBox2").hidden = false;
+  $("installClose").addEventListener("click", function(){
+    $("installBox").hidden = true;
+    try{ sessionStorage.setItem("memocho-install-dismissed","1"); }catch(e){}
+  });
+})();
+
+/* ---------- render all ---------- */
+function renderAll(){
+  renderToday(); renderUpcoming(); renderCalendar();
+  renderShopping(); renderFrequent(); renderStores();
+  renderTodos(); renderNotes();
+}
+showComment();
+renderAll();
+})();
+</script>
+<script>
+/* GitHub Pages配布版：オフラインでも開けるようにサービスワーカーを登録します（相対パスなのでサブパスでも動きます） */
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
