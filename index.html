@@ -32,7 +32,7 @@ html{scroll-behavior:smooth}
 body{margin:0; background:var(--bg); color:var(--ink);
   font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif; font-size:17px; line-height:1.55;
   padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));}
-.wrap{max-width:480px; margin:0 auto; padding:14px 14px 90px}
+.wrap{max-width:480px; margin:0 auto; padding:10px 14px 60px}
 h1,h2,h3,.maru{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif}
 button{font:inherit; cursor:pointer; border:none; background:none; color:inherit}
 button,input,select,textarea{font:inherit}
@@ -42,45 +42,50 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--red-soft); borde
 label{display:block; font-weight:700; font-size:15px; margin:16px 0 6px}
 label .hint{font-weight:400; color:var(--sub); font-size:13px}
 
-/* hero */
-.hero{display:flex; gap:14px; align-items:center; padding:10px 4px 4px}
-.hero img{width:112px; height:112px; border-radius:28px; object-fit:cover; box-shadow:var(--shadow); flex:none}
-.hero h1{font-size:31px; font-weight:900; margin:0; letter-spacing:.02em; line-height:1.2}
-.hero h1 .aka{color:var(--red)}
-.hero .tag{color:var(--sub); font-size:14px; margin-top:4px}
-.hero .today-date{font-weight:700; font-size:15px; margin-top:6px}
-.bubble{position:relative; background:var(--card); border:2px solid var(--line); border-radius:18px;
-  padding:13px 16px; margin:14px 0 4px; font-size:16.5px; box-shadow:var(--shadow)}
-.bubble::before{content:""; position:absolute; top:-11px; left:52px; width:18px; height:18px;
-  background:var(--card); border-left:2px solid var(--line); border-top:2px solid var(--line);
-  transform:rotate(45deg); border-top-left-radius:4px}
-.bubble .who{font-size:12.5px; color:var(--sub); font-weight:700}
-.bubble button{float:right; font-size:13px; color:var(--red); font-weight:700; padding:6px 4px; min-height:36px}
+.today-date{font-weight:700; font-size:clamp(11px,3.7vw,14.5px); color:var(--sub);
+  white-space:nowrap; text-align:right}
+#today .sec-head{gap:6px}
+#today .sec-head h2{font-size:clamp(16px,5.4vw,21px); white-space:nowrap}
+.today-card{padding:4px 14px}
+.today-line{display:flex; gap:10px; align-items:center; padding:9px 0;
+  text-decoration:none; color:inherit; min-height:48px}
+.today-line + .today-line{border-top:1.5px dashed var(--line)}
+.today-label{flex:none; width:54px; font-family:"Zen Maru Gothic",sans-serif;
+  font-weight:900; font-size:15.5px}
+.today-label.shop{color:var(--green)} .today-label.sched{color:var(--red)}
+.today-body{flex:1; min-width:0; font-size:16px}
+.today-ev{display:flex; gap:8px; align-items:baseline; padding:1px 0}
+.today-ev .t{flex:none; width:46px; font-weight:700; font-size:14.5px; color:var(--sub)}
+.today-ev .ttl{flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-weight:700}
+.today-more,.today-none{color:var(--sub); font-size:14.5px}
+.today-shop{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.today-shop b{color:var(--red); font-family:"Zen Maru Gothic",sans-serif; font-size:18px}
+.today-go{flex:none; color:var(--sub); font-size:22px; font-weight:700}
 
 .install{background:var(--blue-soft); border-radius:var(--radius); padding:14px 16px; margin:16px 0 0; font-size:15px}
 .install b{font-family:"Zen Maru Gothic",sans-serif}
-.install .row{display:flex; gap:10px; margin-top:10px}
 .install[hidden]{display:none}
 
 /* nav */
-nav.tabs{position:sticky; top:0; z-index:20; display:flex; gap:6px; padding:10px 0;
+nav.tabs{position:sticky; top:0; z-index:20; display:flex; gap:6px; padding:8px 0;
   background:linear-gradient(var(--bg) 82%, transparent)}
 nav.tabs a{flex:1; text-align:center; text-decoration:none; color:var(--ink); font-weight:700;
-  font-family:"Zen Maru Gothic",sans-serif; font-size:15.5px; padding:11px 2px; border-radius:999px;
-  background:var(--card); border:2px solid var(--line); min-height:48px}
+  font-family:"Zen Maru Gothic",sans-serif; font-size:15.5px; padding:9px 2px; border-radius:999px;
+  background:var(--card); border:2px solid var(--line); min-height:44px}
 nav.tabs a:active{background:var(--red-soft)}
 
-section{margin-top:26px; scroll-margin-top:76px}
-.sec-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px}
-.sec-head h2{font-size:23px; font-weight:900; margin:0}
+section{margin-top:20px; scroll-margin-top:68px}
+section#today{margin-top:12px}
+.sec-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px}
+.sec-head h2{font-size:21px; font-weight:900; margin:0}
 .sec-head h2 .paw{color:var(--red)}
 .card{background:var(--card); border:2px solid var(--line); border-radius:var(--radius);
-  padding:16px; box-shadow:var(--shadow); margin-bottom:14px}
+  padding:14px; box-shadow:var(--shadow); margin-bottom:12px}
 .card h3{margin:0 0 10px; font-size:17px}
 .empty{color:var(--sub); text-align:center; padding:18px 8px; font-size:15.5px}
-.big-btns{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:16px 0 4px}
-.big-btn{border-radius:20px; padding:18px 8px; font-family:"Zen Maru Gothic",sans-serif;
-  font-weight:900; font-size:19px; color:#fff; box-shadow:var(--shadow); min-height:72px; line-height:1.35}
+.big-btns{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 6px}
+.big-btn{border-radius:20px; padding:13px 8px; font-family:"Zen Maru Gothic",sans-serif;
+  font-weight:900; font-size:18px; color:#fff; box-shadow:var(--shadow); min-height:62px; line-height:1.3}
 .big-btn small{display:block; font-size:12.5px; font-weight:700; opacity:.92}
 .big-btn.red{background:var(--red)} .big-btn.red:active{background:var(--red-dark)}
 .big-btn.green{background:var(--green)}
@@ -88,6 +93,7 @@ section{margin-top:26px; scroll-margin-top:76px}
   padding:11px 18px; font-weight:700; font-size:15.5px; min-height:48px;
   background:var(--card2); color:var(--ink); border:2px solid var(--line)}
 .btn.primary{background:var(--red); border-color:var(--red); color:#fff}
+.btn.green{background:var(--green); border-color:var(--green); color:#fff}
 .btn.ghost{background:transparent}
 .btn.small{padding:8px 14px; min-height:42px; font-size:14.5px}
 .btn.danger{color:var(--red); border-color:var(--red-soft); background:var(--red-soft)}
@@ -131,13 +137,24 @@ section{margin-top:26px; scroll-margin-top:76px}
 .cal .blank{min-height:52px}
 
 /* shopping */
-.count-line{font-size:16px}
-.count-line b{color:var(--red); font-size:21px; font-family:"Zen Maru Gothic",sans-serif}
 .chips{display:flex; flex-wrap:wrap; gap:8px}
 .chip{border:2px solid var(--line); background:var(--card); border-radius:999px; padding:10px 15px;
   font-weight:700; font-size:15.5px; min-height:46px}
 .chip:active{background:var(--green-soft); border-color:var(--green)}
 .chip .x{color:var(--red); font-weight:900; margin-left:6px}
+.freq-box{margin-top:10px}
+.freq-head{font-size:13.5px; font-weight:700; color:var(--sub); margin-bottom:6px}
+.freq-head span{font-weight:400; font-size:12.5px}
+.chips.mini{gap:6px}
+.chip.mini{padding:6px 11px; font-size:13.5px; min-height:38px; border-width:1.5px}
+.chip.mini .plus{color:var(--green); font-weight:900; margin-right:3px}
+.chip.on{background:var(--green-soft); border-color:var(--green)}
+details.freq-manage{margin-top:4px}
+details.freq-manage summary{font-size:13.5px; color:var(--sub); font-weight:700;
+  cursor:pointer; padding:8px 0; min-height:36px; list-style:none}
+details.freq-manage summary::-webkit-details-marker{display:none}
+details.freq-manage summary::after{content:" ▾"; color:var(--green)}
+details.freq-manage[open] summary::after{content:" ▴"}
 .shop-group{margin-bottom:6px}
 .shop-group>h3{display:flex; align-items:center; gap:8px; font-size:17px; margin:16px 0 4px}
 .shop-group>h3 .n{font-size:13px; background:var(--green-soft); color:var(--green);
@@ -172,8 +189,24 @@ details.card[open] summary::after{content:" ▴"}
 .note-card{white-space:pre-wrap; overflow-wrap:anywhere; font-size:16.5px}
 .note-card .when{font-size:12.5px; color:var(--sub); margin-bottom:6px; font-weight:700}
 .warn{font-size:14px; color:var(--sub); background:var(--card2); border-radius:14px; padding:12px 14px}
-.foot{text-align:center; color:var(--sub); font-size:13.5px; margin-top:34px}
-.foot img{width:64px; height:64px; border-radius:18px; object-fit:cover}
+.foot{text-align:center; color:var(--sub); font-size:13.5px; margin-top:24px}
+
+.hist-date{display:flex; align-items:center; gap:8px; font-family:"Zen Maru Gothic",sans-serif;
+  font-weight:900; font-size:16.5px; margin:16px 0 2px}
+.hist-date:first-child{margin-top:6px}
+.hist-date .rel{font-size:12.5px; background:var(--green-soft); color:var(--green);
+  border-radius:999px; padding:2px 10px; font-family:"Noto Sans JP",sans-serif; font-weight:700}
+.hist-item{display:flex; align-items:center; gap:10px; padding:9px 2px; border-bottom:1.5px dashed var(--line)}
+.hist-item:last-child{border-bottom:none}
+.hist-item .body{flex:1; min-width:0}
+.hist-item .name{font-weight:700; font-size:16.5px; overflow-wrap:anywhere}
+.hist-item .meta{font-size:14px; color:var(--sub); overflow-wrap:anywhere}
+.hist-item .del{flex:none; min-width:52px; min-height:44px; padding:6px 12px; border-radius:999px;
+  font-size:14px; font-weight:700; color:var(--red); background:var(--red-soft)}
+.sheet .actions.stack{flex-direction:column}
+.sheet .actions.stack .btn{width:100%}
+.purchase-items{background:var(--card); border:2px solid var(--line); border-radius:14px;
+  padding:12px 14px; margin-top:12px; font-size:16px; overflow-wrap:anywhere}
 
 /* bottom sheet */
 .overlay{position:fixed; inset:0; background:rgba(50,25,15,.48); z-index:50; display:none;
@@ -206,46 +239,27 @@ details.card[open] summary::after{content:" ▴"}
 <body>
 <div class="wrap">
 
-  <header class="hero">
-    <img src="assets/mascot.webp" alt="赤いメモ帳と買い物袋を持ったロシアンブルーの猫" id="mascotImg">
-    <div>
-      <h1>進撃の<span class="aka">メモ帳</span></h1>
-      <div class="tag">予定も買い物も、ぜんぶここに。<br>毎日がんばるお母さんの味方です。</div>
-      <div class="today-date" id="todayDate"></div>
-    </div>
-  </header>
-
-  <div class="bubble">
-    <span class="who">メモ帳ねこ</span>
-    <button type="button" id="nextComment">べつのひとこと</button>
-    <div id="catComment"></div>
+  <div class="big-btns">
+    <button type="button" class="big-btn red" id="addEventBtn">＋ 予定を追加<small>学校・ジム・病院など</small></button>
+    <button type="button" class="big-btn green" id="addShopBtn">＋ 買い物を追加<small>お店ごとに分けられます</small></button>
   </div>
-
-  <div class="install" id="installBox" hidden>
-    <b>ホーム画面に追加すると、アプリみたいに開けます</b>
-    <div id="installText"></div>
-    <div class="row">
-      <button type="button" class="btn small" id="installClose">あとで</button>
-    </div>
-  </div>
-
   <nav class="tabs" aria-label="ページ内メニュー">
     <a href="#today">今日</a><a href="#schedule">予定表</a><a href="#shopping">買い物</a><a href="#memo">メモ</a>
   </nav>
 
   <section id="today">
-    <div class="sec-head"><h2><span class="paw">🐾</span> 今日の進撃</h2></div>
-    <div class="card">
-      <h3>今日の予定</h3>
-      <div id="todayEvents"></div>
-    </div>
-    <div class="card">
-      <h3>買い物リスト</h3>
-      <div id="todayShopping"></div>
-    </div>
-    <div class="big-btns">
-      <button type="button" class="big-btn red" id="addEventBtn">＋ 予定を追加<small>学校・ジム・病院など</small></button>
-      <button type="button" class="big-btn green" id="addShopBtn">＋ 買い物を追加<small>お店ごとに分けられます</small></button>
+    <div class="sec-head"><h2><span class="paw">🐾</span> 今日の進撃</h2><span class="today-date" id="todayDate"></span></div>
+    <div class="card today-card">
+      <a class="today-line" href="#schedule" aria-label="予定表を見る">
+        <span class="today-label sched">予定</span>
+        <span class="today-body" id="todayEvents"></span>
+        <span class="today-go">›</span>
+      </a>
+      <a class="today-line" href="#shopping" aria-label="買い物メモを見る">
+        <span class="today-label shop">買い物</span>
+        <span class="today-body" id="todayShopping"></span>
+        <span class="today-go">›</span>
+      </a>
     </div>
   </section>
 
@@ -274,24 +288,17 @@ details.card[open] summary::after{content:" ▴"}
   <section id="shopping">
     <div class="sec-head">
       <h2><span class="paw">🐾</span> 買い物メモ</h2>
-      <button type="button" class="btn primary small" id="addShopBtn2">＋ 品目を追加</button>
-    </div>
-    <div class="card">
-      <h3>よく買うもの <span style="color:var(--sub);font-size:13.5px;font-family:'Noto Sans JP',sans-serif">（タップでリストへ）</span></h3>
-      <div class="chips" id="frequentChips"></div>
-      <div class="add-row">
-        <input id="freqName" type="text" placeholder="自分の「よく買うもの」を登録" maxlength="40">
-        <button type="button" class="btn" id="freqAdd">登録</button>
-      </div>
-      <div style="margin-top:10px">
-        <button type="button" class="btn ghost small" id="freqEditToggle">よく買うものを整理する</button>
-      </div>
+      <button type="button" class="btn green small" id="addShopBtn2">＋ 買い物を追加</button>
     </div>
     <div class="card">
       <div id="shoppingList"></div>
       <button type="button" class="btn danger" id="clearDone" style="margin-top:14px;width:100%">買ったものをまとめて消す</button>
-      <p class="warn" style="margin:12px 0 0">買い物メモは、次の日になっても消えません。買ってチェックしたものも、消すまでは残ります。</p>
+      <p class="warn" style="margin:12px 0 0">買い物メモは、次の日になっても消えません。買ってチェックしたものを消すときに、買った日付を登録すると下の「買い物履歴」に残ります。日付を登録しないで消すこともできます。</p>
     </div>
+    <details class="card" id="historyDetails">
+      <summary>買い物履歴 <span id="historyCount" style="color:var(--sub);font-size:14px;font-family:'Noto Sans JP',sans-serif"></span></summary>
+      <div id="historyList"></div>
+    </details>
     <details class="card" id="storeDetails">
       <summary>お店の登録・並べ替え</summary>
       <p style="color:var(--sub);font-size:14.5px;margin:6px 0">よく使うお店だけ登録しておくと、選ぶのが楽になります。↑↓でよく使う順に並べ替えできます。</p>
@@ -339,10 +346,7 @@ details.card[open] summary::after{content:" ▴"}
     </div>
   </section>
 
-  <div class="foot">
-    <img src="assets/mascot.webp" alt="">
-    <div>進撃のメモ帳<br>今日もおつかれさまです🐾</div>
-  </div>
+  <div class="foot">今日もおつかれさまです🐾</div>
 </div>
 
 <!-- bottom sheet -->
@@ -400,6 +404,20 @@ details.card[open] summary::after{content:" ▴"}
       <div class="sub">買うまで、ずっとリストに残ります。</div>
       <label for="shName">品目</label>
       <input id="shName" type="text" placeholder="例：牛乳" maxlength="50" required>
+      <div class="freq-box">
+        <div class="freq-head">よく買うもの <span>（タップで品目に入ります）</span></div>
+        <div class="chips mini" id="frequentChips"></div>
+        <details class="freq-manage">
+          <summary>よく買うものを登録・整理</summary>
+          <div class="add-row" style="margin-top:4px">
+            <input id="freqName" type="text" placeholder="自分の「よく買うもの」を登録" maxlength="40">
+            <button type="button" class="btn small" id="freqAdd">登録</button>
+          </div>
+          <div style="margin-top:8px">
+            <button type="button" class="btn ghost small" id="freqEditToggle">整理する</button>
+          </div>
+        </details>
+      </div>
       <label for="shShop">買うお店</label>
       <select id="shShop"></select>
       <label for="shQty">個数・メモ <span class="hint">（任意）</span></label>
@@ -430,6 +448,19 @@ details.card[open] summary::after{content:" ▴"}
       </div>
     </form>
 
+    <div id="purchaseBox" hidden>
+      <h2>買った日付を登録しますか？</h2>
+      <div class="sub">日付を登録して消すと、「買い物履歴」に残ってあとで確認できます。日付は今日になっていますが、変更できます。</div>
+      <div class="purchase-items" id="purchaseItems"></div>
+      <label for="purchaseDate">買った日付</label>
+      <input id="purchaseDate" type="date">
+      <div class="actions stack">
+        <button type="button" class="btn primary" id="purchaseRegister">この日付で履歴に残して消す</button>
+        <button type="button" class="btn" id="purchaseNoDate">日付を登録しないで消す</button>
+        <button type="button" class="btn ghost" data-close>やめる</button>
+      </div>
+    </div>
+
     <div id="confirmBox" hidden>
       <h2 id="confirmTitle">消しますか？</h2>
       <p id="confirmText" style="font-size:16px"></p>
@@ -453,14 +484,14 @@ function defaults(){
   var freq = [["牛乳","スーパー"],["卵","スーパー"],["パン","スーパー"],["米","スーパー"],
     ["トイレットペーパー","ドラッグストア"],["洗剤","ドラッグストア"],["ティッシュ","ドラッグストア"]]
     .map(function(p){ return {id:uid()+p[0], name:p[0], shopId:byName[p[1]]}; });
-  return { events:[], shops:shops, shopping:[], frequent:freq, todos:[], notes:[] };
+  return { events:[], shops:shops, shopping:[], frequent:freq, todos:[], notes:[], history:[] };
 }
 var state;
 try{
   var raw = localStorage.getItem(KEY);
   state = raw ? JSON.parse(raw) : defaults();
   if(!state || !Array.isArray(state.shops) || !state.shops.length) state = defaults();
-  ["events","shopping","frequent","todos","notes"].forEach(function(k){ if(!Array.isArray(state[k])) state[k]=[]; });
+  ["events","shopping","frequent","todos","notes","history"].forEach(function(k){ if(!Array.isArray(state[k])) state[k]=[]; });
 }catch(e){ state = defaults(); }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
 save();
@@ -525,57 +556,14 @@ function occursOn(ev, key){
 }
 function repeatLabel(ev){ return ev.repeat==="weekly" ? "毎週" : ev.repeat==="monthly" ? "毎月" : ""; }
 
-/* ---------- cat comments ---------- */
-var COMMENTS = [
-  "今日も進撃おつかれさま。メモしておけば、頭の中は少し休めますよ。",
-  "予定はここに預けてください。覚えておくのは、私の仕事です。",
-  "買い忘れは、あなたのせいじゃありません。リストに任せましょう。",
-  "ひとつ終わったら、ひとつチェック。それで十分すごいです。",
-  "今日できなかったことは、明日のリストが引き受けます。",
-  "お母さんの毎日は大作戦です。作戦会議（メモ）はここでどうぞ。",
-  "深呼吸して、水を一杯。それから進撃を再開しましょう。",
-  "完璧じゃなくて大丈夫。だいたい回っていれば大勝利です。",
-  "冷蔵庫を開けて「あれ？」となったら、ここに書く合図です。",
-  "子どもの予定も、自分の予定も、どっちも大事ですよ。",
-  "ジムの日も、ごろごろの日も、予定表に書いていいんです。",
-  "買い物リストが長くても大丈夫。一つずつ消えていきます。",
-  "今日のあなたは、昨日のあなたが助けてくれています（メモのおかげ）。",
-  "明日の自分への手紙だと思って、気軽に書いてくださいね。",
-  "忘れ物チェックは、出かける前の30秒で大丈夫です。",
-  "家事は終わりがないからこそ、チェックの達成感が大事です。",
-  "雨の日は予定を減らすのも作戦のうちです。",
-  "誰かのために動いた日は、自分にもごほうびを忘れずに。",
-  "メモ帳は怒りません。何回でも書き直せます。",
-  "今日の進撃、無理のないペースでいきましょう。",
-  "「あとで買おう」は、ここに書いた瞬間に安心に変わります。",
-  "予定がぎっしりの日ほど、終わったあとのお茶がおいしいです。",
-  "あなたが回している毎日は、思っているよりずっとすごいです。",
-  "チェックが全部消えた日は、拍手の日です。"
-];
-var commentIdx = (function(){
-  var d = new Date();
-  return (d.getFullYear()*372 + (d.getMonth()+1)*31 + d.getDate()) % COMMENTS.length;
-})();
-function showComment(){
-  var h = new Date().getHours();
-  var greet = h<5 ? "夜ふかしさんですね。" : h<11 ? "おはようございます。" :
-              h<17 ? "こんにちは。" : "今日もおつかれさまです。";
-  $("catComment").textContent = greet + " " + COMMENTS[commentIdx % COMMENTS.length];
-}
-$("nextComment").addEventListener("click", function(){
-  commentIdx = (commentIdx + 1 + Math.floor(Math.random()*5)) % COMMENTS.length;
-  showComment();
-});
-$("mascotImg").addEventListener("click", function(){ $("nextComment").click(); });
-
 /* ---------- sheet ---------- */
 var overlay = $("overlay");
-var sheetForms = ["eventForm","shopForm","storeForm","noteForm","confirmBox"];
+var sheetForms = ["eventForm","shopForm","storeForm","noteForm","purchaseBox","confirmBox"];
 function openSheet(id){
   sheetForms.forEach(function(f){ $(f).hidden = (f!==id); });
   overlay.classList.add("open");
   var first = $(id).querySelector("input,select,textarea,button:not([data-close])");
-  if(first && id!=="confirmBox") setTimeout(function(){ try{ first.focus(); }catch(e){} }, 60);
+  if(first && id!=="confirmBox" && id!=="purchaseBox" && id!=="shopForm") setTimeout(function(){ try{ first.focus(); }catch(e){} }, 60);
 }
 function closeSheet(){ overlay.classList.remove("open"); }
 overlay.addEventListener("click", function(e){ if(e.target===overlay) closeSheet(); });
@@ -652,8 +640,8 @@ function eventHTML(ev, occKey){
     '</div><div class="body"><span class="title">'+esc(ev.title)+'</span>'+
     '<span class="cat">'+esc(ev.cat)+'</span>'+
     (meta.length ? '<div class="meta">'+meta.join("<br>")+'</div>' : '')+
-    '<div class="acts"><button type="button" class="icon-btn" data-ev-edit="'+ev.id+'">変更</button>'+
-    '<button type="button" class="icon-btn del" data-ev-del="'+ev.id+'">消す</button></div>'+
+    '<div class="acts"><button type="button" class="icon-btn" data-ev-edit="'+esc(ev.id)+'">変更</button>'+
+    '<button type="button" class="icon-btn del" data-ev-del="'+esc(ev.id)+'">消す</button></div>'+
     '</div></div>';
 }
 function bindEventButtons(root){
@@ -688,25 +676,31 @@ function sortedUpcoming(){
 }
 function renderToday(){
   var d = new Date();
-  $("todayDate").textContent = d.getFullYear()+"年"+(d.getMonth()+1)+"月"+d.getDate()+"日（"+DOW[d.getDay()]+"）";
+  var reiwa = d.getFullYear() - 2018;
+  var wareki = reiwa >= 1 ? "（令和"+(reiwa===1 ? "元" : reiwa)+"年）" : "";
+  $("todayDate").textContent = d.getFullYear()+"年"+(d.getMonth()+1)+"月"+d.getDate()+"日"+wareki;
   var tk = todayKey();
   var todays = state.events.filter(function(ev){ return occursOn(ev, tk); })
     .sort(function(a,b){ var ta=a.time||"99:99",tb=b.time||"99:99"; return ta<tb?-1:1; });
-  $("todayEvents").innerHTML = todays.length
-    ? todays.map(function(ev){ return eventHTML(ev, tk); }).join("")
-    : '<div class="empty">今日の予定は入っていません。<br>ゆっくり進撃できる日ですね🐾</div>';
-  bindEventButtons($("todayEvents"));
-
+  if(!todays.length){
+    $("todayEvents").innerHTML = '<span class="today-none">今日の予定なし</span>';
+  }else{
+    var html = todays.slice(0,3).map(function(ev){
+      return '<span class="today-ev"><span class="t">'+(ev.time ? esc(ev.time) : "終日")+'</span>'+
+        '<span class="ttl">'+esc(ev.title)+'</span></span>';
+    }).join("");
+    if(todays.length>3) html += '<span class="today-more">ほか '+(todays.length-3)+' 件</span>';
+    $("todayEvents").innerHTML = html;
+  }
   var rest = state.shopping.filter(function(i){ return !i.done; });
   if(!state.shopping.length){
-    $("todayShopping").innerHTML = '<div class="empty">買い物メモは空っぽです。<br>思いついたら、すぐ書いておきましょう。</div>';
+    $("todayShopping").innerHTML = '<span class="today-none">買い物なし</span>';
   }else if(!rest.length){
-    $("todayShopping").innerHTML = '<div class="count-line">全部買えました！ <b>残り0</b> です🎉</div>';
+    $("todayShopping").innerHTML = '<span class="today-shop">全部買えました🎉</span>';
   }else{
-    var names = rest.slice(0,6).map(function(i){ return esc(i.name); }).join("、");
-    $("todayShopping").innerHTML = '<div class="count-line">まだ買っていないものが <b>'+rest.length+'</b> 個あります</div>'+
-      '<div style="color:var(--sub);font-size:15px;margin-top:4px">'+names+(rest.length>6?" …ほか":"")+'</div>'+
-      '<a href="#shopping" class="btn small" style="margin-top:10px;text-decoration:none">リストを見る</a>';
+    var names = rest.slice(0,4).map(function(i){ return esc(i.name); }).join("、");
+    $("todayShopping").innerHTML = '<span class="today-shop">残り <b>'+rest.length+'</b> 個：'+names+
+      (rest.length>4 ? " …ほか"+(rest.length-4)+"個" : "")+'</span>';
   }
 }
 function renderUpcoming(){
@@ -767,12 +761,14 @@ function shopName(id){
 }
 function fillShopSelect(sel, selectedId){
   sel.innerHTML = state.shops.map(function(s){
-    return '<option value="'+s.id+'"'+(s.id===selectedId?" selected":"")+'>'+esc(s.name)+'</option>';
+    return '<option value="'+esc(s.id)+'"'+(s.id===selectedId?" selected":"")+'>'+esc(s.name)+'</option>';
   }).join("");
 }
 function openShopForm(){
   $("shName").value = ""; $("shQty").value = "";
+  freqEditing = false;
   fillShopSelect($("shShop"), state.shops[0] && state.shops[0].id);
+  renderFrequent();
   openSheet("shopForm");
 }
 $("addShopBtn").addEventListener("click", openShopForm);
@@ -788,7 +784,7 @@ $("shopForm").addEventListener("submit", function(e){
 function renderShopping(){
   var box = $("shoppingList");
   if(!state.shopping.length){
-    box.innerHTML = '<div class="empty">買い物メモは空っぽです。<br>上の「よく買うもの」をタップするか、<br>「品目を追加」から入れてください。</div>';
+    box.innerHTML = '<div class="empty">買い物メモは空っぽです。<br>「買い物を追加」から入れてください。</div>';
     return;
   }
   var groups = state.shops.map(function(s){ return {shop:s, items:[]}; });
@@ -806,11 +802,11 @@ function renderShopping(){
       '<span class="n">'+(rest? "残り "+rest : "全部買えた🎉")+'</span></h3>'+
       items.map(function(item){
         return '<div class="item'+(item.done?" done":"")+'">'+
-          '<label class="check"><input type="checkbox" data-item="'+item.id+'"'+(item.done?" checked":"")+
+          '<label class="check"><input type="checkbox" data-item="'+esc(item.id)+'"'+(item.done?" checked":"")+
           ' aria-label="'+esc(item.name)+'を買った">'+
           '<span class="name">'+esc(item.name)+'</span>'+
           (item.qty ? '<span class="qty">'+esc(item.qty)+'</span>' : '')+
-          '</label><button type="button" class="del" data-item-del="'+item.id+'" aria-label="'+esc(item.name)+'を消す">✕</button></div>';
+          '</label><button type="button" class="del" data-item-del="'+esc(item.id)+'" aria-label="'+esc(item.name)+'を消す">✕</button></div>';
       }).join("")+'</div>';
   }).join("");
   box.querySelectorAll("[data-item]").forEach(function(cb){
@@ -823,30 +819,108 @@ function renderShopping(){
   });
   box.querySelectorAll("[data-item-del]").forEach(function(b){
     b.addEventListener("click", function(){
-      state.shopping = state.shopping.filter(function(x){ return x.id!==b.getAttribute("data-item-del"); });
+      var item = state.shopping.find(function(x){ return x.id===b.getAttribute("data-item-del"); });
+      if(!item) return;
+      if(item.done){ openPurchaseBox([item]); return; }
+      state.shopping = state.shopping.filter(function(x){ return x.id!==item.id; });
       save(); renderAll(); toast("消しました");
     });
   });
 }
 $("clearDone").addEventListener("click", function(){
-  var n = state.shopping.filter(function(i){ return i.done; }).length;
-  if(!n){ toast("買ったものはまだありません"); return; }
-  askConfirm("買ったものを消しますか？",
-    "チェック済みの "+n+" 個をまとめて消します。まだ買っていないものは残ります。",
-    "まとめて消す", function(){
-      state.shopping = state.shopping.filter(function(i){ return !i.done; });
-      save(); renderAll(); toast("すっきりしました🐾");
-    });
+  var doneItems = state.shopping.filter(function(i){ return i.done; });
+  if(!doneItems.length){ toast("買ったものはまだありません"); return; }
+  openPurchaseBox(doneItems);
 });
+
+/* purchase date / history */
+var pendingPurchaseIds = [];
+function openPurchaseBox(items){
+  pendingPurchaseIds = items.map(function(i){ return i.id; });
+  $("purchaseItems").textContent = items.length===1
+    ? "「"+items[0].name+"」を消します。"
+    : "チェック済みの "+items.length+" 個を消します："+
+      items.map(function(i){ return i.name; }).join("、");
+  $("purchaseDate").value = todayKey();
+  openSheet("purchaseBox");
+}
+function finishPurchase(withDate){
+  var ids = pendingPurchaseIds.slice();
+  var dateKey = $("purchaseDate").value;
+  if(withDate && !/^\d{4}-\d{2}-\d{2}$/.test(dateKey)){
+    toast("買った日付を入れてくださいね"); return;
+  }
+  var targets = state.shopping.filter(function(i){ return i.done && ids.indexOf(i.id)>=0; });
+  if(withDate){
+    targets.forEach(function(item){
+      state.history.push({ id:uid(), name:item.name, qty:item.qty||"",
+        shopId:item.shopId||"", shopName:shopName(item.shopId),
+        boughtDate:dateKey, registeredAt:Date.now() });
+    });
+  }
+  state.shopping = state.shopping.filter(function(i){ return ids.indexOf(i.id)<0; });
+  pendingPurchaseIds = [];
+  save(); closeSheet(); renderAll();
+  toast(withDate ? "買い物履歴に残して消しました🐾" : "履歴に残さず消しました");
+}
+$("purchaseRegister").addEventListener("click", function(){ finishPurchase(true); });
+$("purchaseNoDate").addEventListener("click", function(){ finishPurchase(false); });
+function fmtDateFull(k){
+  var d = parseKey(k);
+  return d.getFullYear()+"年"+(d.getMonth()+1)+"月"+d.getDate()+"日（"+DOW[d.getDay()]+"）";
+}
+function renderHistory(){
+  var box = $("historyList");
+  $("historyCount").textContent = state.history.length ? "（"+state.history.length+"件）" : "";
+  if(!state.history.length){
+    box.innerHTML = '<div class="empty">まだ履歴はありません。<br>買ったものを消すときに日付を登録すると、ここに残ります。</div>';
+    return;
+  }
+  var sorted = state.history.slice().sort(function(a,b){
+    if(a.boughtDate!==b.boughtDate) return a.boughtDate<b.boughtDate?1:-1;
+    return (b.registeredAt||0)-(a.registeredAt||0);
+  });
+  var html = "", curDate = null;
+  sorted.forEach(function(h){
+    if(h.boughtDate!==curDate){
+      curDate = h.boughtDate;
+      html += '<div class="hist-date">'+fmtDateFull(curDate)+
+        '<span class="rel">'+relLabel(curDate)+'</span></div>';
+    }
+    var meta = [h.shopName || shopName(h.shopId)];
+    if(h.qty) meta.push(h.qty);
+    html += '<div class="hist-item"><div class="body">'+
+      '<span class="name">'+esc(h.name)+'</span>'+
+      '<div class="meta">'+esc(meta.join(" ・ "))+'</div></div>'+
+      '<button type="button" class="del" data-history-del="'+esc(h.id)+'" '+
+      'aria-label="'+esc(h.name)+'の履歴を消す">消す</button></div>';
+  });
+  box.innerHTML = html;
+  box.querySelectorAll("[data-history-del]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var h = state.history.find(function(x){ return x.id===b.getAttribute("data-history-del"); });
+      if(!h) return;
+      askConfirm("この履歴を消しますか？",
+        fmtDateFull(h.boughtDate)+"に買った「"+h.name+"」の履歴を消します。戻せません。",
+        "消す", function(){
+          state.history = state.history.filter(function(x){ return x.id!==h.id; });
+          save(); renderAll(); toast("履歴を消しました");
+        });
+    });
+  });
+}
 
 /* frequent */
 var freqEditing = false;
 function renderFrequent(){
   var box = $("frequentChips");
+  var curName = $("shName").value.trim(), curShop = $("shShop").value;
   box.innerHTML = state.frequent.length ? state.frequent.map(function(f){
-    return '<button type="button" class="chip" data-freq="'+f.id+'">'+esc(f.name)+
+    var on = !freqEditing && f.name===curName && f.shopId===curShop;
+    return '<button type="button" class="chip mini'+(on?" on":"")+'" data-freq="'+esc(f.id)+
+      '" aria-pressed="'+(on?"true":"false")+'"><span class="plus">＋</span>'+esc(f.name)+
       (freqEditing ? '<span class="x">✕ 消す</span>' : '')+'</button>';
-  }).join("") : '<span style="color:var(--sub)">まだありません。下から登録できます。</span>';
+  }).join("") : '<span style="color:var(--sub);font-size:13.5px">まだありません。下の「登録・整理」から登録できます。</span>';
   box.querySelectorAll("[data-freq]").forEach(function(b){
     b.addEventListener("click", function(){
       var f = state.frequent.find(function(x){ return x.id===b.getAttribute("data-freq"); });
@@ -856,23 +930,25 @@ function renderFrequent(){
         save(); renderFrequent(); toast("「"+f.name+"」を整理しました");
         return;
       }
-      var exists = state.shopping.some(function(i){
-        return !i.done && i.name===f.name && i.shopId===f.shopId; });
-      if(exists){ toast("「"+f.name+"」はもうリストに入ってます🐾"); return; }
-      state.shopping.push({ id:uid(), name:f.name, qty:"", shopId:f.shopId, done:false, created:Date.now() });
-      save(); renderAll();
-      toast("「"+f.name+"」を "+shopName(f.shopId)+" のリストへ🐾");
+      $("shName").value = f.name;
+      if(state.shops.some(function(s){ return s.id===f.shopId; })) $("shShop").value = f.shopId;
+      renderFrequent();
     });
   });
-  $("freqEditToggle").textContent = freqEditing ? "整理を終わる" : "よく買うものを整理する";
+  $("freqEditToggle").textContent = freqEditing ? "整理を終わる" : "整理する";
 }
+$("shName").addEventListener("input", renderFrequent);
+$("shShop").addEventListener("change", renderFrequent);
 $("freqEditToggle").addEventListener("click", function(){ freqEditing = !freqEditing; renderFrequent(); });
 $("freqAdd").addEventListener("click", function(){
   var name = $("freqName").value.trim(); if(!name){ toast("名前を書いてくださいね"); return; }
   if(state.frequent.some(function(f){ return f.name===name; })){ toast("もう登録されています🐾"); return; }
-  var shopId = state.shops[0] ? state.shops[0].id : "";
-  var superShop = state.shops.find(function(s){ return s.name.indexOf("スーパー")>=0; });
-  if(superShop) shopId = superShop.id;
+  var shopId = $("shShop").value;
+  if(!state.shops.some(function(s){ return s.id===shopId; })){
+    shopId = state.shops[0] ? state.shops[0].id : "";
+    var superShop = state.shops.find(function(s){ return s.name.indexOf("スーパー")>=0; });
+    if(superShop) shopId = superShop.id;
+  }
   state.frequent.push({ id:uid(), name:name, shopId:shopId });
   $("freqName").value = ""; save(); renderFrequent();
   toast("「"+name+"」を登録しました🐾");
@@ -884,10 +960,10 @@ var editingStoreId = null;
 function renderStores(){
   $("storeList").innerHTML = state.shops.map(function(s,i){
     return '<div class="store-row"><span class="nm">'+esc(s.name)+'</span>'+
-      '<button type="button" data-store-up="'+s.id+'" aria-label="'+esc(s.name)+'を上へ"'+(i===0?" disabled style='opacity:.35'":"")+'>↑</button>'+
-      '<button type="button" data-store-down="'+s.id+'" aria-label="'+esc(s.name)+'を下へ"'+(i===state.shops.length-1?" disabled style='opacity:.35'":"")+'>↓</button>'+
-      '<button type="button" data-store-edit="'+s.id+'">名前</button>'+
-      '<button type="button" class="del" data-store-del="'+s.id+'">消す</button></div>';
+      '<button type="button" data-store-up="'+esc(s.id)+'" aria-label="'+esc(s.name)+'を上へ"'+(i===0?" disabled style='opacity:.35'":"")+'>↑</button>'+
+      '<button type="button" data-store-down="'+esc(s.id)+'" aria-label="'+esc(s.name)+'を下へ"'+(i===state.shops.length-1?" disabled style='opacity:.35'":"")+'>↓</button>'+
+      '<button type="button" data-store-edit="'+esc(s.id)+'">名前</button>'+
+      '<button type="button" class="del" data-store-del="'+esc(s.id)+'">消す</button></div>';
   }).join("");
   function move(id, dir){
     var i = state.shops.findIndex(function(s){ return s.id===id; });
@@ -946,9 +1022,9 @@ function renderTodos(){
     if(a.done!==b.done) return a.done?1:-1; return a.created-b.created; });
   box.innerHTML = items.map(function(t){
     return '<div class="item'+(t.done?" done":"")+'">'+
-      '<label class="check"><input type="checkbox" data-todo="'+t.id+'"'+(t.done?" checked":"")+
+      '<label class="check"><input type="checkbox" data-todo="'+esc(t.id)+'"'+(t.done?" checked":"")+
       ' aria-label="'+esc(t.text)+'が終わった"><span class="name">'+esc(t.text)+'</span></label>'+
-      '<button type="button" class="del" data-todo-del="'+t.id+'" aria-label="消す">✕</button></div>';
+      '<button type="button" class="del" data-todo-del="'+esc(t.id)+'" aria-label="消す">✕</button></div>';
   }).join("");
   box.querySelectorAll("[data-todo]").forEach(function(cb){
     cb.addEventListener("change", function(){
@@ -993,8 +1069,8 @@ function renderNotes(){
       '<div class="when">'+d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate()+'</div>'+
       esc(n.text)+
       '<div class="acts" style="display:flex;gap:6px;margin-top:10px">'+
-      '<button type="button" class="icon-btn" data-note-edit="'+n.id+'">書き直す</button>'+
-      '<button type="button" class="icon-btn del" data-note-del="'+n.id+'">消す</button></div></div>';
+      '<button type="button" class="icon-btn" data-note-edit="'+esc(n.id)+'">書き直す</button>'+
+      '<button type="button" class="icon-btn del" data-note-del="'+esc(n.id)+'">消す</button></div></div>';
   }).join("");
   box.querySelectorAll("[data-note-edit]").forEach(function(b){
     b.addEventListener("click", function(){
@@ -1050,7 +1126,7 @@ $("importFile").addEventListener("change", function(){
         "今の記録は、読み込んだ内容に置き換わります。よければ「読み込む」を押してください。",
         "読み込む", function(){
           state = data;
-          ["shopping","frequent","todos","notes"].forEach(function(k){ if(!Array.isArray(state[k])) state[k]=[]; });
+          ["shopping","frequent","todos","notes","history"].forEach(function(k){ if(!Array.isArray(state[k])) state[k]=[]; });
           if(!state.shops.length) state.shops = defaults().shops;
           save(); renderAll(); toast("読み込みました🐾");
         });
@@ -1075,25 +1151,16 @@ $("importFile").addEventListener("change", function(){
   }else{
     text = "Safariなら共有ボタン→「ホーム画面に追加」、Chromeならメニュー（⋮）→「インストール」で、猫のアイコンで開けるようになります。";
   }
-  $("installText").textContent = text;
   $("installText2").textContent = text;
-  var dismissed = false;
-  try{ dismissed = sessionStorage.getItem("memocho-install-dismissed")==="1"; }catch(e){}
-  $("installBox").hidden = dismissed;
   $("installBox2").hidden = false;
-  $("installClose").addEventListener("click", function(){
-    $("installBox").hidden = true;
-    try{ sessionStorage.setItem("memocho-install-dismissed","1"); }catch(e){}
-  });
 })();
 
 /* ---------- render all ---------- */
 function renderAll(){
   renderToday(); renderUpcoming(); renderCalendar();
-  renderShopping(); renderFrequent(); renderStores();
+  renderShopping(); renderHistory(); renderFrequent(); renderStores();
   renderTodos(); renderNotes();
 }
-showComment();
 renderAll();
 })();
 </script>

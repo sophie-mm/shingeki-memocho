@@ -1,12 +1,13 @@
 /* 進撃のメモ帳 service worker
    ページ（HTML）は network-first：オンラインなら常に最新版を取得し、
-   オフラインのときだけ保存済みのコピーを表示します。 */
-var CACHE = "shingeki-memocho-v1";
+   オフラインのときだけ保存済みのコピーを表示します。
+   更新のたびに CACHE のバージョンを上げると、古いキャッシュは
+   activate のときに消えて、開き直した利用者に最新版が届きます。 */
+var CACHE = "shingeki-memocho-v2";
 var CORE = [
   "./",
   "./index.html",
   "./assets/manifest.webmanifest",
-  "./assets/mascot.webp",
   "./assets/favicon.png",
   "./assets/apple-touch-icon.png",
   "./assets/icon-192.png",
