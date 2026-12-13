@@ -42,6 +42,8 @@
 
 ```
 https://あなたのユーザー名.github.io/shingeki-memocho/
+https://sophie-mm.github.io/shingeki-memocho/
+
 ```
 
 ### 4. 更新するとき
