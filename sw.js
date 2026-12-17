@@ -3,7 +3,7 @@
    オフラインのときだけ保存済みのコピーを表示します。
    更新のたびに CACHE のバージョンを上げると、古いキャッシュは
    activate のときに消えて、開き直した利用者に最新版が届きます。 */
-var CACHE = "shingeki-memocho-v2";
+var CACHE = "shingeki-memocho-v3";
 var CORE = [
   "./",
   "./index.html",
